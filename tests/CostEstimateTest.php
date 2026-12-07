@@ -27,7 +27,7 @@ abcc_test(
 		abcc_assert_same( array( 'title', 'body' ), $estimate['includes'] );
 		abcc_assert_same( array( 'image', 'repair', 'fallback' ), $estimate['excludes'] );
 		abcc_assert_true( $estimate['approximate'] );
-		abcc_assert_same( '2026-11-05', $estimate['pricing_date'] );
+		abcc_assert_same( '2026-11-23', $estimate['pricing_date'] );
 		abcc_assert_same( 'GPT-5.4 mini', $estimate['model_name'] );
 	}
 );
@@ -116,7 +116,7 @@ abcc_test(
 		abcc_assert_true( 1 === preg_match( '/^≈\$0\.\d{4} per post with GPT-5\.4 mini$/u', $text['cost'] ) );
 		abcc_assert_true( false !== strpos( $text['detail'], 'Estimate for the title, SEO fields and article text.' ) );
 		abcc_assert_true( false !== strpos( $text['detail'], 'Images and retries cost extra.' ) );
-		abcc_assert_true( false !== strpos( $text['detail'], 'Prices checked 2026-11-05.' ) );
+		abcc_assert_true( false !== strpos( $text['detail'], 'Prices checked 2026-11-23.' ) );
 	}
 );
 

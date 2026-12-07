@@ -585,7 +585,7 @@ function abcc_mark_job_failed( $job_id, $message, $started = false, $code = '' )
 
 	// AI off, a missing key and a runner that never fired are site states, not
 	// the topic failing; they shouldn't burn through its auto-pause budget.
-	$counts_toward_pause = ! in_array( (string) $code, array( 'abcc_ai_disabled', 'abcc_no_api_key', 'abcc_job_never_started' ), true );
+	$counts_toward_pause = ! in_array( (string) $code, array( 'abcc_ai_disabled', 'abcc_no_api_key', 'abcc_job_never_started', 'wpai_connector_not_approved' ), true );
 	$topic_id            = abcc_get_job_topic_id( $job_id );
 	if ( $topic_id > 0 && $counts_toward_pause && function_exists( 'abcc_record_topic_failure' ) ) {
 		abcc_record_topic_failure( $topic_id, $message );

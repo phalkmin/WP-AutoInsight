@@ -398,7 +398,7 @@ function abcc_openai_generate_images( $api_key, $prompt, $n, $image_size = '1024
 
 	if ( is_wp_error( $response ) ) {
 		abcc_debug_log( 'OpenAI Image Generation Error: ' . $response->get_error_message() );
-		abcc_set_last_image_error( 'OpenAI: ' . $response->get_error_message() );
+		abcc_set_last_image_error( 'OpenAI: ' . abcc_get_transport_error_text( $response ) );
 
 		return abcc_openai_image_stability_fallback( $prompt, $n );
 	}
@@ -512,7 +512,7 @@ function abcc_stability_generate_images( $prompt, $n, $stability_key, $image_siz
 
 	if ( is_wp_error( $response ) ) {
 		abcc_debug_log( 'Stability AI API Error: ' . $response->get_error_message() );
-		abcc_set_last_image_error( 'Stability AI: ' . $response->get_error_message() );
+		abcc_set_last_image_error( 'Stability AI: ' . abcc_get_transport_error_text( $response ) );
 		return false;
 	}
 
@@ -624,10 +624,10 @@ function abcc_gemini_generate_images( $api_key, $prompt, $model = 'gemini-2.5-fl
 
 	$model = abcc_resolve_image_model( 'gemini', $model );
 
-	// Validate image size.
-	$valid_sizes = array( '1K', '2K', '4K' );
+	// A size the model does not make falls back to the largest it does, up to 2K.
+	$valid_sizes = abcc_get_gemini_image_sizes( $model );
 	if ( ! in_array( $image_size, $valid_sizes, true ) ) {
-		$image_size = '2K';
+		$image_size = in_array( '2K', $valid_sizes, true ) ? '2K' : (string) end( $valid_sizes );
 	}
 
 	$endpoint = sprintf(
@@ -669,7 +669,7 @@ function abcc_gemini_generate_images( $api_key, $prompt, $model = 'gemini-2.5-fl
 
 	if ( is_wp_error( $response ) ) {
 		abcc_debug_log( 'Gemini Image API Error: ' . $response->get_error_message() );
-		abcc_set_last_image_error( 'Gemini: ' . $response->get_error_message() );
+		abcc_set_last_image_error( 'Gemini: ' . abcc_get_transport_error_text( $response ) );
 		return false;
 	}
 

@@ -1089,7 +1089,7 @@ jQuery(document).ready(function ($) {
       updateBulkCount();
 
       // Codes that mean every remaining keyword would fail the same way.
-      var STOP_CODES = ['abcc_provider_auth_error', 'abcc_no_api_key', 'abcc_ai_disabled', 'abcc_unknown_provider'];
+      var STOP_CODES = ['abcc_provider_auth_error', 'abcc_no_api_key', 'abcc_ai_disabled', 'abcc_unknown_provider', 'wpai_connector_not_approved'];
       var stopped    = false;
 
       function lockForm(locked) {

@@ -22,13 +22,14 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return string[]
  */
 function abcc_get_retryable_generation_error_codes() {
-	// 402 and a format mismatch never retry on the same target; a backup may still serve.
+	// 402, a format mismatch and an unapproved connector never retry on the same target; a backup may still serve.
 	return array(
 		'abcc_provider_rate_limited',
 		'abcc_provider_server_error',
 		'abcc_provider_payment_required',
 		'abcc_provider_cannot_comply',
 		'http_request_failed',
+		'wpai_connector_not_approved',
 	);
 }
 
@@ -201,6 +202,8 @@ function abcc_get_fallback_reason_label( $error ) {
 			return __( 'cannot return the required format', 'automated-blog-content-creator' );
 		case 'abcc_reasoning_only':
 			return __( 'reasoning used the whole budget', 'automated-blog-content-creator' );
+		case 'wpai_connector_not_approved':
+			return __( 'connector not approved', 'automated-blog-content-creator' );
 	}
 
 	return __( 'error', 'automated-blog-content-creator' );

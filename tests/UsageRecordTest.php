@@ -149,7 +149,7 @@ abcc_test(
 		abcc_assert_same( 3, $usage[1]['output_tokens'] );
 		abcc_test_assert_cost( 0.000066, $usage[1]['estimated_cost'] );
 		abcc_assert_same( 'registry', $usage[1]['pricing_source'] );
-		abcc_assert_same( '2026-11-05', $usage[1]['pricing_date'] );
+		abcc_assert_same( '2026-11-23', $usage[1]['pricing_date'] );
 
 		$summary = abcc_summarize_job_usage( 777 );
 		abcc_assert_same( 2, $summary['calls'] );
@@ -161,7 +161,7 @@ abcc_test(
 		$note = abcc_format_job_usage_note( 777 );
 		abcc_assert_true( false !== strpos( $note, '2 calls' ), $note );
 		abcc_assert_true( false !== strpos( $note, 'some calls unpriced' ), $note );
-		abcc_assert_true( false !== strpos( $note, '2026-11-05' ), $note );
+		abcc_assert_true( false !== strpos( $note, '2026-11-23' ), $note );
 	}
 );
 

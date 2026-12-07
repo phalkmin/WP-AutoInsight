@@ -180,3 +180,66 @@ abcc_test(
 		);
 	}
 );
+
+abcc_test(
+	'Gemini connection test sends minimal thinking config and skips leading thought parts',
+	function () {
+		$GLOBALS['abcc_http_queue'][] = array(
+			'response' => array( 'code' => 200 ),
+			'body'     => wp_json_encode(
+				array(
+					'candidates' => array(
+						array(
+							'content' => array(
+								'parts' => array(
+									array(
+										'thought' => true,
+										'text'    => 'internal reasoning',
+									),
+									array( 'text' => 'Hello' ),
+								),
+							),
+						),
+					),
+				)
+			),
+		);
+
+		$result = abcc_test_gemini_connection( 'test-key' );
+		abcc_assert_same( true, $result['success'], 'A response with a leading thought part must still pass.' );
+
+		$body = json_decode( (string) $GLOBALS['abcc_http_last_request']['args']['body'], true );
+		abcc_assert_same( 'MINIMAL', $body['generationConfig']['thinkingConfig']['thinkingLevel'] ?? '' );
+		abcc_assert_same( 1024, $body['generationConfig']['maxOutputTokens'] ?? 0 );
+		abcc_assert_same( 0, $GLOBALS['abcc_http_last_request']['args']['redirection'] ?? null );
+		abcc_assert_same( true, $GLOBALS['abcc_http_last_request']['args']['reject_unsafe_urls'] ?? null );
+	}
+);
+
+abcc_test(
+	'Gemini connection test fails when the reply contains only thought parts',
+	function () {
+		$GLOBALS['abcc_http_queue'][] = array(
+			'response' => array( 'code' => 200 ),
+			'body'     => wp_json_encode(
+				array(
+					'candidates' => array(
+						array(
+							'content' => array(
+								'parts' => array(
+									array(
+										'thought' => true,
+										'text'    => 'only thinking',
+									),
+								),
+							),
+						),
+					),
+				)
+			),
+		);
+
+		$result = abcc_test_gemini_connection( 'test-key' );
+		abcc_assert_same( false, $result['success'] );
+	}
+);

@@ -11,6 +11,40 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Per-1M-token prices of a model on the current date.
+ *
+ * A model can carry one announced change (`price_change`: from, input,
+ * output), which applies from that UTC date on.
+ *
+ * @since 4.6.1
+ * @param mixed $definition Model definition from the registry.
+ * @return array{input: float, output: float}|null Null when the price is unknown.
+ */
+function abcc_get_model_prices( $definition ) {
+	if ( ! is_array( $definition ) || ! isset( $definition['price_input'], $definition['price_output'] ) ) {
+		return null;
+	}
+
+	$prices = array(
+		'input'  => (float) $definition['price_input'],
+		'output' => (float) $definition['price_output'],
+	);
+
+	$change = isset( $definition['price_change'] ) && is_array( $definition['price_change'] ) ? $definition['price_change'] : array();
+	if ( isset( $change['from'], $change['input'], $change['output'] ) && '' !== trim( (string) $change['from'] ) ) {
+		$from = strtotime( $change['from'] . ' 00:00:00 UTC' );
+		if ( false !== $from && abcc_get_retirement_now() >= $from ) {
+			$prices = array(
+				'input'  => (float) $change['input'],
+				'output' => (float) $change['output'],
+			);
+		}
+	}
+
+	return $prices;
+}
+
+/**
  * Estimated USD cost of one call from the registry's per-1M-token prices.
  *
  * Gemini reports thought tokens apart from output; the other transports count
@@ -23,9 +57,9 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @return float|null
  */
 function abcc_estimate_call_cost( $provider, $model, $tokens ) {
-	$definition = abcc_get_model_definition( $model, $provider );
+	$prices = abcc_get_model_prices( abcc_get_model_definition( $model, $provider ) );
 
-	if ( ! isset( $definition['price_input'], $definition['price_output'] ) ) {
+	if ( null === $prices ) {
 		return null;
 	}
 
@@ -43,7 +77,7 @@ function abcc_estimate_call_cost( $provider, $model, $tokens ) {
 		$output = (int) $output + (int) $reasoning;
 	}
 
-	$cost = ( (int) $input * (float) $definition['price_input'] + (int) $output * (float) $definition['price_output'] ) / 1000000;
+	$cost = ( (int) $input * $prices['input'] + (int) $output * $prices['output'] ) / 1000000;
 
 	return round( $cost, 8 );
 }
@@ -279,9 +313,10 @@ function abcc_estimate_post_cost( $selection, $words, $flags = array() ) {
 	$title_output = $with_seo ? 150 : 25;
 
 	$definition = abcc_get_model_definition( $model, $provider );
+	$prices     = abcc_get_model_prices( $definition );
 	$cost       = null;
-	if ( isset( $definition['price_input'], $definition['price_output'] ) ) {
-		$cost = ( ( $body_input + $title_input ) * (float) $definition['price_input'] + ( $body_output + $title_output ) * (float) $definition['price_output'] ) / 1000000;
+	if ( null !== $prices ) {
+		$cost = ( ( $body_input + $title_input ) * $prices['input'] + ( $body_output + $title_output ) * $prices['output'] ) / 1000000;
 		$cost = round( $cost, 6 );
 	}
 

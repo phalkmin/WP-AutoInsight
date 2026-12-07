@@ -498,6 +498,25 @@ function abcc_display_settings_migration_notice() {
 add_action( 'admin_notices', 'abcc_display_settings_migration_notice' );
 
 /**
+ * Whether the current admin screen may carry one of the plugin's notices.
+ *
+ * The plugin's own screens and the Posts list; never the whole admin
+ * (WordPress.org guideline 11).
+ *
+ * @since 4.6.1
+ * @return bool
+ */
+function abcc_is_plugin_notice_screen() {
+	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+	if ( ! $screen || empty( $screen->id ) ) {
+		return false;
+	}
+	$id = (string) $screen->id;
+
+	return 'edit-post' === $id || false !== strpos( $id, 'automated-blog-content-creator' );
+}
+
+/**
  * Display the one-time draft-mode notice after upgrading to 4.2.
  *
  * Existing installs default to draft-first after the upgrade; the notice
@@ -512,6 +531,10 @@ function abcc_display_draft_mode_notice() {
 	}
 
 	if ( 1 !== (int) get_option( 'abcc_draft_mode_notice', 0 ) ) {
+		return;
+	}
+
+	if ( ! abcc_is_plugin_notice_screen() ) {
 		return;
 	}
 

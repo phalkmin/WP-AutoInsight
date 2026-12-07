@@ -44,7 +44,7 @@ $languages         = array(
 			<tr>
 				<th scope="row">
 					<?php esc_html_e( 'Enable Audio Transcription', 'automated-blog-content-creator' ); ?>
-					<?php echo wp_kses_post( abcc_get_tooltip_html( __( 'Allows converting audio files to blog posts using OpenAI Whisper. Files must be under 25MB.', 'automated-blog-content-creator' ) ) ); ?>
+					<?php echo wp_kses_post( abcc_get_tooltip_html( __( 'Allows converting audio files to blog posts using OpenAI transcription. Files must be under 25MB.', 'automated-blog-content-creator' ) ) ); ?>
 				</th>
 				<td>
 					<label>
@@ -58,7 +58,7 @@ $languages         = array(
 			<tr>
 				<th scope="row">
 					<?php esc_html_e( 'Supported Formats', 'automated-blog-content-creator' ); ?>
-					<?php echo wp_kses_post( abcc_get_tooltip_html( __( 'OpenAI Whisper supports most common audio formats. Restrict this list if you want to limit what users can upload.', 'automated-blog-content-creator' ) ) ); ?>
+					<?php echo wp_kses_post( abcc_get_tooltip_html( __( 'OpenAI transcription supports most common audio formats. Restrict this list if you want to limit what users can upload.', 'automated-blog-content-creator' ) ) ); ?>
 				</th>
 				<td>
 					<?php foreach ( $available_formats as $format => $label ) : ?>
@@ -115,7 +115,7 @@ $languages         = array(
 				<li><?php esc_html_e( 'In the Save box, click "Create Post from Audio" or "Transcribe Only".', 'automated-blog-content-creator' ); ?></li>
 				<li><?php esc_html_e( 'The audio player is embedded in the generated post.', 'automated-blog-content-creator' ); ?></li>
 			</ol>
-			<p class="description"><?php esc_html_e( 'Audio files must be under 25MB (OpenAI Whisper limit). Longer files may take several minutes.', 'automated-blog-content-creator' ); ?></p>
+			<p class="description"><?php esc_html_e( 'Audio files must be under 25MB (the OpenAI transcription limit). Longer files may take several minutes.', 'automated-blog-content-creator' ); ?></p>
 		</div>
 
 		<?php submit_button( __( 'Save Audio Settings', 'automated-blog-content-creator' ) ); ?>

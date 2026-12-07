@@ -112,6 +112,9 @@ function abcc_format_generation_error( $error, $context = array() ) {
 				$provider_label
 			);
 
+		case 'wpai_connector_not_approved':
+			return abcc_get_connector_approval_message( '' !== $provider_id ? $provider_label : '' );
+
 		case 'abcc_provider_content_blocked':
 			return sprintf(
 				/* translators: %s: provider name */
@@ -174,6 +177,65 @@ function abcc_format_generation_error( $error, $context = array() ) {
 }
 
 /**
+ * Message for a request the WordPress AI plugin blocked.
+ *
+ * Its Connector Approval feature refuses requests that carry a Connectors key
+ * until an administrator approves the calling plugin.
+ *
+ * @since 4.6.1
+ * @param string $provider_label Provider name, or '' when unknown.
+ * @return string
+ */
+function abcc_get_connector_approval_message( $provider_label = '' ) {
+	if ( '' === $provider_label ) {
+		return __( 'WordPress is blocking WP-AutoInsight from using this AI connector. An administrator can approve it under Tools > Connector Approvals.', 'automated-blog-content-creator' );
+	}
+
+	return sprintf(
+		/* translators: %s: provider name */
+		__( 'WordPress is blocking WP-AutoInsight from using the %s connector. An administrator can approve it under Tools > Connector Approvals.', 'automated-blog-content-creator' ),
+		$provider_label
+	);
+}
+
+/**
+ * Text of a failed HTTP request for places that show the transport's own message.
+ *
+ * @since 4.6.1
+ * @param WP_Error $error Error returned by the HTTP API.
+ * @return string
+ */
+function abcc_get_transport_error_text( $error ) {
+	if ( 'wpai_connector_not_approved' === $error->get_error_code() ) {
+		return abcc_get_connector_approval_message();
+	}
+
+	return $error->get_error_message();
+}
+
+/**
+ * Message for a request that never got an HTTP answer.
+ *
+ * A request WordPress refused is not a network problem, so it gets the
+ * approval message instead of the "Network error" wrapper.
+ *
+ * @since 4.6.1
+ * @param WP_Error $error Error returned by the HTTP API.
+ * @return string Plain text; escape on output.
+ */
+function abcc_get_network_error_message( $error ) {
+	if ( 'wpai_connector_not_approved' === $error->get_error_code() ) {
+		return abcc_get_connector_approval_message();
+	}
+
+	return sprintf(
+		/* translators: %s: error message */
+		__( 'Network error: %s', 'automated-blog-content-creator' ),
+		$error->get_error_message()
+	);
+}
+
+/**
  * Whether a failed job should offer "Report this error".
  *
  * Key, quota and site-setting problems are the user's to fix; reporting them
@@ -186,7 +248,7 @@ function abcc_format_generation_error( $error, $context = array() ) {
 function abcc_should_offer_error_report( $code ) {
 	return ! in_array(
 		(string) $code,
-		array( 'abcc_no_api_key', 'abcc_provider_auth_error', 'abcc_provider_rate_limited', 'abcc_provider_payment_required', 'abcc_ai_disabled', 'context_overflow', 'abcc_job_never_started', 'abcc_unknown_model', 'abcc_reasoning_only', 'abcc_provider_cannot_comply', 'abcc_provider_content_blocked' ),
+		array( 'abcc_no_api_key', 'abcc_provider_auth_error', 'abcc_provider_rate_limited', 'abcc_provider_payment_required', 'abcc_ai_disabled', 'context_overflow', 'abcc_job_never_started', 'abcc_unknown_model', 'abcc_reasoning_only', 'abcc_provider_cannot_comply', 'abcc_provider_content_blocked', 'wpai_connector_not_approved' ),
 		true
 	);
 }

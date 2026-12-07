@@ -92,13 +92,7 @@ function abcc_should_show_review_notice( $user_id ) {
  * @return bool
  */
 function abcc_is_review_notice_screen() {
-	$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-	if ( ! $screen || empty( $screen->id ) ) {
-		return false;
-	}
-	$id = (string) $screen->id;
-
-	return 'edit-post' === $id || false !== strpos( $id, 'automated-blog-content-creator' );
+	return abcc_is_plugin_notice_screen();
 }
 
 /**

@@ -24,12 +24,27 @@ function abcc_get_image_model_options( $provider ) {
 		),
 		'gemini' => array(
 			'gemini-2.5-flash-image'      => __( 'Flash (faster)', 'automated-blog-content-creator' ),
-			'gemini-3.1-flash-lite-image' => __( 'Flash-Lite 3.1 (cheapest)', 'automated-blog-content-creator' ),
+			'gemini-3.1-flash-lite-image' => __( 'Flash-Lite 3.1 (cheapest, 1K only)', 'automated-blog-content-creator' ),
 			'gemini-3-pro-image'          => __( 'Pro (higher quality)', 'automated-blog-content-creator' ),
 		),
 	);
 
 	return isset( $options[ $provider ] ) ? $options[ $provider ] : array();
+}
+
+/**
+ * Output sizes a Gemini image model accepts.
+ *
+ * @since 4.6.1
+ * @param string $model Gemini image model ID.
+ * @return string[]
+ */
+function abcc_get_gemini_image_sizes( $model ) {
+	if ( 'gemini-3.1-flash-lite-image' === (string) $model ) {
+		return array( '1K' );
+	}
+
+	return array( '1K', '2K', '4K' );
 }
 
 /**

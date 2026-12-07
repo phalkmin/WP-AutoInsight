@@ -61,6 +61,7 @@ abcc_test(
 		abcc_assert_same( 'gpt-image-1-mini', key( $retiring ) );
 		abcc_assert_true( false !== strpos( $retiring['gpt-image-1-mini'], 'retiring soon' ) );
 
+		abcc_assert_array_has_key( 'gpt-image-2.5-flare', abcc_get_image_model_options( 'openai' ) );
 		abcc_assert_array_has_key( 'gemini-3-pro-image', abcc_get_image_model_options( 'gemini' ) );
 	}
 );

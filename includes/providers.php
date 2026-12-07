@@ -40,7 +40,12 @@ function abcc_get_provider_registry() {
 			'extra_headers'            => array(),
 			'default_temperature'      => 0.8,
 			'timeout'                  => 60,
-			'pricing_date'             => '2026-11-05',
+			'pricing_date'             => '2026-11-23',
+			// Speech-to-text model and the multipart field that carries the input language.
+			'transcription'            => array(
+				'model'          => 'gpt-transcribe',
+				'language_field' => 'languages[]',
+			),
 			'capabilities'             => array(
 				'text_generation'     => true,
 				'image_generation'    => true,
@@ -70,7 +75,7 @@ function abcc_get_provider_registry() {
 					'description'       => 'Newest economy tier — fast and very cheap',
 					'cost_tier'         => '1',
 					'cost_per_post'     => 0.0001,
-					'context_window'    => 1047576,
+					'context_window'    => 1050000,
 					'max_output'        => 128000,
 					'token_param'       => 'max_completion_tokens',
 					'temperature'       => false,
@@ -85,7 +90,7 @@ function abcc_get_provider_registry() {
 					'description'       => 'Balanced — strong writing at a mid price',
 					'cost_tier'         => '2',
 					'cost_per_post'     => 0.002,
-					'context_window'    => 1047576,
+					'context_window'    => 1050000,
 					'max_output'        => 128000,
 					'token_param'       => 'max_completion_tokens',
 					'temperature'       => false,
@@ -100,7 +105,7 @@ function abcc_get_provider_registry() {
 					'description'       => 'Balanced performance — best coding and instruction following',
 					'cost_tier'         => '2',
 					'cost_per_post'     => 0.003,
-					'context_window'    => 1047576,
+					'context_window'    => 1050000,
 					'max_output'        => 128000,
 					'token_param'       => 'max_completion_tokens',
 					'temperature'       => false,
@@ -116,7 +121,7 @@ function abcc_get_provider_registry() {
 					'description'       => 'Most capable mid-tier model — always reasons',
 					'cost_tier'         => '3',
 					'cost_per_post'     => 0.006,
-					'context_window'    => 1047576,
+					'context_window'    => 1050000,
 					'max_output'        => 128000,
 					'token_param'       => 'max_completion_tokens',
 					'temperature'       => false,
@@ -131,7 +136,7 @@ function abcc_get_provider_registry() {
 					'description'       => 'Most capable OpenAI model for complex reasoning',
 					'cost_tier'         => '3',
 					'cost_per_post'     => 0.015,
-					'context_window'    => 1047576,
+					'context_window'    => 1050000,
 					'max_output'        => 128000,
 					'token_param'       => 'max_completion_tokens',
 					'temperature'       => false,
@@ -217,7 +222,7 @@ function abcc_get_provider_registry() {
 			'auth'                     => 'x-api-key',
 			'extra_headers'            => array( 'anthropic-version' => '2023-06-01' ),
 			'timeout'                  => 60,
-			'pricing_date'             => '2026-11-05',
+			'pricing_date'             => '2026-11-23',
 			'capabilities'             => array(
 				'text_generation'     => true,
 				'image_generation'    => false,
@@ -338,14 +343,14 @@ function abcc_get_provider_registry() {
 			'wp_connector_id'          => 'google',
 			'text_generation_callback' => 'abcc_gemini_generate_text',
 			'connection_test_callback' => 'abcc_test_gemini_connection',
-			'connection_test_model'    => 'gemini-2.5-flash-lite',
+			'connection_test_model'    => 'gemini-3.5-flash-lite',
 			'default_model'            => 'gemini-3.5-flash-lite',
 			'transport'                => 'gemini',
 			'endpoint'                 => 'https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent',
 			'auth'                     => 'x-goog-api-key',
 			'extra_headers'            => array(),
 			'timeout'                  => 60,
-			'pricing_date'             => '2026-11-05',
+			'pricing_date'             => '2026-11-23',
 			'capabilities'             => array(
 				'text_generation'     => true,
 				'image_generation'    => true,
@@ -357,7 +362,9 @@ function abcc_get_provider_registry() {
 				// takes thinking_level and cannot turn thinking off.
 				'gemini-2.5-flash-lite' => array(
 					'name'            => 'Gemini 2.5 Flash-Lite',
-					'description'     => 'Cheapest model — still served, no retirement announced',
+					'description'     => 'Cheapest model. Google only serves it to projects that already used Gemini 2.5',
+					'legacy'          => true,
+					'successor'       => 'gemini-3.5-flash-lite',
 					'cost_tier'       => '1',
 					'cost_per_post'   => 0.0001,
 					'context_window'  => 1048576,
@@ -389,6 +396,11 @@ function abcc_get_provider_registry() {
 					'min_output_tokens' => 2048,
 					'price_input'       => 0.75,
 					'price_output'      => 3.75,
+					'price_change'      => array(
+						'from'   => '2027-01-01',
+						'input'  => 1.50,
+						'output' => 7.50,
+					),
 				),
 				'gemini-3.6-flash'      => array(
 					'name'              => 'Gemini 3.6 Flash',
@@ -401,6 +413,11 @@ function abcc_get_provider_registry() {
 					'min_output_tokens' => 1024,
 					'price_input'       => 0.75,
 					'price_output'      => 3.75,
+					'price_change'      => array(
+						'from'   => '2027-01-01',
+						'input'  => 1.50,
+						'output' => 7.50,
+					),
 				),
 				'gemini-2.5-flash'      => array(
 					'name'            => 'Gemini 2.5 Flash',
@@ -724,6 +741,23 @@ function abcc_get_provider_connection_test_model( $provider ) {
 	}
 
 	return abcc_get_provider_default_model( $provider );
+}
+
+/**
+ * Speech-to-text model of a provider and the field its API takes the language in.
+ *
+ * @since 4.6.1
+ * @param string $provider Provider ID.
+ * @return array{model: string, language_field: string} Empty strings when the provider has none.
+ */
+function abcc_get_transcription_config( $provider = 'openai' ) {
+	$config        = abcc_get_provider( $provider );
+	$transcription = is_array( $config ) && isset( $config['transcription'] ) && is_array( $config['transcription'] ) ? $config['transcription'] : array();
+
+	return array(
+		'model'          => isset( $transcription['model'] ) ? (string) $transcription['model'] : '',
+		'language_field' => isset( $transcription['language_field'] ) ? (string) $transcription['language_field'] : '',
+	);
 }
 
 /**
@@ -1440,6 +1474,14 @@ function abcc_test_transport_connection( $provider, $api_key ) {
 		return array(
 			'success' => true,
 			'message' => __( 'The key is valid but has no credits: paid models will fail until you add some.', 'automated-blog-content-creator' ),
+			'probe'   => $probe,
+		);
+	}
+
+	if ( 'wpai_connector_not_approved' === $probe['code'] ) {
+		return array(
+			'success' => false,
+			'error'   => $probe['error'],
 			'probe'   => $probe,
 		);
 	}

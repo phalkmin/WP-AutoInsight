@@ -1,58 +1,8 @@
 <?php
 /**
- * Model audit of 2026-11-05 (v4.6 §1): retired IDs map to successors, new
- * models carry the data the estimator needs, and the UI offers no dead IDs.
+ * Model audit of 2026-11-05 (v4.6 §1): retired text IDs map to successors, new
+ * models carry the data the estimator needs. Image models: ImageModelTest.php.
  */
-
-abcc_test(
-	'retired image models map to their successor once the date has passed',
-	function () {
-		$before = strtotime( '2026-11-05 UTC' );
-		$after  = strtotime( '2026-12-02 UTC' );
-
-		abcc_assert_same( 'gpt-image-2.5-flare', abcc_resolve_image_model( 'openai', 'gpt-image-1', $before ) );
-		abcc_assert_same( 'gpt-image-2.5-flare', abcc_resolve_image_model( 'openai', 'dall-e-3', $before ) );
-		abcc_assert_same( 'gpt-image-1-mini', abcc_resolve_image_model( 'openai', 'gpt-image-1-mini', $before ), 'Still served until December 1, 2026.' );
-		abcc_assert_same( 'gpt-image-2.5-flare', abcc_resolve_image_model( 'openai', 'gpt-image-1-mini', $after ) );
-		abcc_assert_same( 'gpt-image-2.5-sunburst', abcc_resolve_image_model( 'openai', 'gpt-image-1.5', $after ) );
-		abcc_assert_same( 'gpt-image-2.5-sunburst', abcc_resolve_image_model( 'openai', 'gpt-image-2.5-sunburst', $before ) );
-		abcc_assert_same( 'gpt-image-2.5-flare', abcc_resolve_image_model( 'openai', '', $before ), 'Blank falls back to the first option.' );
-		abcc_assert_same( 'gpt-image-2.5-flare', abcc_resolve_image_model( 'openai', 'made-up', $before ) );
-
-		abcc_assert_same( 'gemini-3-pro-image', abcc_resolve_image_model( 'gemini', 'gemini-3-pro-image-preview', $before ) );
-		abcc_assert_same( 'gemini-2.5-flash-image', abcc_resolve_image_model( 'gemini', 'gemini-2.5-flash-image', $before ) );
-		abcc_assert_same( 'gemini-3.1-flash-lite-image', abcc_resolve_image_model( 'gemini', 'gemini-2.5-flash-image', strtotime( '2027-03-16 UTC' ) ) );
-
-		abcc_assert_same( 'gpt-image-2.5-flare', abcc_get_setting_default( 'abcc_openai_image_model' ) );
-	}
-);
-
-abcc_test(
-	'image generation sends the successor of a retired saved model',
-	function () {
-		$GLOBALS['abcc_http_queue'][] = new WP_Error( 'http_request_failed', 'down' );
-		abcc_gemini_generate_images( 'k', 'a cat', 'gemini-3-pro-image-preview', '1K' );
-		abcc_assert_true( false !== strpos( $GLOBALS['abcc_http_last_request']['url'], '/models/gemini-3-pro-image:generateContent' ) );
-
-		$GLOBALS['abcc_http_queue'][] = new WP_Error( 'http_request_failed', 'down' );
-		abcc_openai_generate_images( 'k', 'a cat', 1, '1024x1024', 'medium', 'gpt-image-1' );
-		$request = $GLOBALS['abcc_http_last_request'];
-		abcc_assert_true( false !== strpos( $request['url'], 'images/generations' ) );
-		abcc_assert_same( 'gpt-image-2.5-flare', json_decode( $request['args']['body'], true )['model'] );
-	}
-);
-
-abcc_test(
-	'the settings screen offers no retired image IDs',
-	function () {
-		$markup = file_get_contents( dirname( __DIR__ ) . '/includes/admin/tab-media-images.php' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
-		abcc_assert_false( strpos( $markup, '"gpt-image-1"' ) );
-		abcc_assert_false( strpos( $markup, 'gemini-3-pro-image-preview' ) );
-		abcc_assert_true( false !== strpos( $markup, 'abcc_get_image_model_picker_options' ) );
-		abcc_assert_array_has_key( 'gpt-image-2.5-flare', abcc_get_image_model_options( 'openai' ) );
-		abcc_assert_array_has_key( 'gemini-3-pro-image', abcc_get_image_model_options( 'gemini' ) );
-	}
-);
 
 abcc_test(
 	'a retired text model is swapped for its successor at call time and hidden from pickers',

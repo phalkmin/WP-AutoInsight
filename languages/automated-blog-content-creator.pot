@@ -1,0 +1,3941 @@
+# Copyright (C) 2026 Paulo H. Alkmin
+# This file is distributed under the GPLv2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: WP-AutoInsight 4.6.1\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/automated-blog-content-creator\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-02T21:32:41+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.10.0\n"
+"X-Domain: automated-blog-content-creator\n"
+
+#. Plugin Name of the plugin
+#: auto-post.php
+#: admin.php:42
+#: admin.php:43
+#: includes/admin/tab-dashboard.php:661
+msgid "WP-AutoInsight"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: auto-post.php
+msgid "https://phalkmin.me/en/project/automated-blog-content-creator/"
+msgstr ""
+
+#. Description of the plugin
+#: auto-post.php
+msgid "Writes posts on a schedule with your own OpenAI, Claude, Gemini or Perplexity keys, adds images and SEO metadata, and saves drafts for review."
+msgstr ""
+
+#. Author of the plugin
+#: auto-post.php
+msgid "Paulo H. Alkmin"
+msgstr ""
+
+#. Author URI of the plugin
+#: auto-post.php
+msgid "https://phalkmin.me/"
+msgstr ""
+
+#: admin.php:173
+msgid "Default"
+msgstr ""
+
+#: admin.php:302
+msgid "The custom endpoint's address changed, so its saved key was removed. Enter the key for the new address."
+msgstr ""
+
+#. translators: %s: reason the endpoint was refused
+#: admin.php:311
+msgid "The custom endpoint was not saved. %s"
+msgstr ""
+
+#: admin.php:405
+msgid "The custom image style was empty, so \"editorial photography\" is used until you describe one."
+msgstr ""
+
+#: admin.php:430
+msgid "At least one post type is required, so Posts was kept."
+msgstr ""
+
+#: admin.php:481
+msgid "All settings reset to defaults."
+msgstr ""
+
+#: admin.php:483
+msgid "Generation history deleted."
+msgstr ""
+
+#: admin.php:485
+msgid "Settings saved successfully!"
+msgstr ""
+
+#: admin.php:490
+msgid "Your other settings were saved."
+msgstr ""
+
+#: admin.php:556
+msgid "Remove this saved API key? Generation with this provider stops until you add a key again."
+msgstr ""
+
+#: admin.php:557
+msgid "Remove this model from your list? Anything still set to it will fail until you pick another model."
+msgstr ""
+
+#: admin.php:558
+msgid "Add"
+msgstr ""
+
+#: admin.php:559
+msgid "In your list"
+msgstr ""
+
+#: admin.php:560
+msgid "Searching…"
+msgstr ""
+
+#: admin.php:561
+msgid "No models match that search."
+msgstr ""
+
+#: admin.php:562
+msgid "Enter the model ID first."
+msgstr ""
+
+#: admin.php:563
+msgid "Save your settings before adding or removing a model."
+msgstr ""
+
+#: admin.php:564
+msgid "Save the custom endpoint before validating its API key."
+msgstr ""
+
+#: admin.php:565
+msgid "Saves automatically"
+msgstr ""
+
+#: admin.php:566
+msgid "Selected. Save your settings to turn it on."
+msgstr ""
+
+#. translators: 1: number of posts created, 2: number of failed posts
+#: admin.php:568
+msgid "Done: %1$s created, %2$s failed"
+msgstr ""
+
+#: admin.php:569
+#: includes/class-abcc-plugin.php:273
+msgid "View log →"
+msgstr ""
+
+#. translators: %d: number of posts to generate
+#: admin.php:571
+msgid "Generate %d Posts"
+msgstr ""
+
+#: admin.php:572
+msgid "Generate 1 Post"
+msgstr ""
+
+#: admin.php:573
+msgid "Copied"
+msgstr ""
+
+#. translators: shown in auto-save indicator while saving
+#: admin.php:575
+#: includes/class-abcc-plugin.php:276
+msgid "Saving…"
+msgstr ""
+
+#. translators: shown in auto-save indicator after successful save
+#: admin.php:577
+msgid "Saved ✓"
+msgstr ""
+
+#. translators: shown in auto-save indicator when saving fails
+#: admin.php:579
+msgid "Save failed ✗"
+msgstr ""
+
+#: admin.php:580
+#: includes/admin/tab-content-log.php:21
+#: includes/admin/tab-dashboard.php:531
+#: includes/class-abcc-job.php:673
+msgid "Queued"
+msgstr ""
+
+#. translators: shown while a bulk post is being generated
+#: admin.php:582
+msgid "Generating…"
+msgstr ""
+
+#: admin.php:583
+msgid "Done"
+msgstr ""
+
+#: admin.php:584
+#: includes/admin/tab-content-log.php:23
+#: includes/admin/tab-dashboard.php:533
+#: includes/class-abcc-job.php:676
+msgid "Failed"
+msgstr ""
+
+#: admin.php:585
+msgid "Edit post"
+msgstr ""
+
+#: admin.php:586
+msgid "Post created!"
+msgstr ""
+
+#: admin.php:587
+#: includes/class-abcc-plugin.php:242
+msgid "Still working… you can leave this page and check Content → Generation Log."
+msgstr ""
+
+#: admin.php:588
+msgid "Are you sure you want to remove this keyword group?"
+msgstr ""
+
+#: admin.php:589
+msgid "Are you sure you want to remove this content template?"
+msgstr ""
+
+#: admin.php:590
+msgid "Are you sure you want to regenerate this post? It will create a NEW draft using the same parameters."
+msgstr ""
+
+#. translators: button label while regenerating a post
+#: admin.php:591
+#: includes/class-abcc-plugin.php:229
+msgid "Regenerating…"
+msgstr ""
+
+#: admin.php:592
+msgid "Something went wrong. Check Content → Generation Log."
+msgstr ""
+
+#: admin.php:593
+#: includes/admin-buttons.php:73
+#: includes/admin-buttons.php:99
+#: includes/class-abcc-plugin.php:240
+#: includes/class-abcc-plugin.php:280
+msgid "Could not reach the server. Check your connection."
+msgstr ""
+
+#: admin.php:594
+#: includes/class-abcc-plugin.php:243
+msgid "Generation failed. Check Content → Generation Log."
+msgstr ""
+
+#: admin.php:595
+#: includes/admin/tab-connections-api-keys.php:118
+msgid "Verified"
+msgstr ""
+
+#: admin.php:596
+#: includes/admin/tab-connections-api-keys.php:121
+msgid "Validation failed"
+msgstr ""
+
+#: admin.php:597
+msgid "(no featured image — open the post to retry)"
+msgstr ""
+
+#: admin.php:598
+msgid "Skipped"
+msgstr ""
+
+#: admin.php:599
+msgid "Stopped early: fix the provider key or settings, then run the remaining keywords."
+msgstr ""
+
+#: admin.php:600
+msgid "The keywords that failed are still in the box, so you can try them again."
+msgstr ""
+
+#: admin.php:601
+msgid "Some requests got no answer, so their posts may still have been created. Check the Generation Log before running those keywords again."
+msgstr ""
+
+#: admin.php:602
+msgid "A bulk run is still in progress. Leave anyway?"
+msgstr ""
+
+#: admin.php:603
+msgid "Selected:"
+msgstr ""
+
+#: admin.php:604
+msgid "Connection error"
+msgstr ""
+
+#: admin.php:605
+msgid "New Template Name"
+msgstr ""
+
+#: admin.php:606
+#: includes/admin/tab-connections-api-keys.php:366
+#: includes/admin/tab-content-keywords.php:85
+#: includes/admin/tab-content-keywords.php:148
+msgid "Remove"
+msgstr ""
+
+#: admin.php:607
+msgid "Default Template"
+msgstr ""
+
+#: admin.php:608
+msgid "Unnamed Template"
+msgstr ""
+
+#: admin.php:609
+#: includes/admin-buttons.php:53
+msgid "Starting…"
+msgstr ""
+
+#: admin.php:610
+#: includes/admin-buttons.php:83
+msgid "Status:"
+msgstr ""
+
+#. translators: %d: post ID
+#: admin.php:612
+msgid "Post created successfully. Post ID: %d"
+msgstr ""
+
+#. translators: %s: error message
+#: admin.php:614
+msgid "Error generating post: %s"
+msgstr ""
+
+#: admin.php:615
+#: includes/admin/tab-dashboard.php:105
+msgid "change ▾"
+msgstr ""
+
+#: admin.php:616
+msgid "collapse ▴"
+msgstr ""
+
+#. translators: %s: error message
+#: admin.php:618
+#: includes/audio.php:745
+msgid "Error: %s"
+msgstr ""
+
+#: admin.php:619
+#: includes/admin-buttons.php:87
+msgid "Done! Redirecting…"
+msgstr ""
+
+#: admin.php:620
+msgid "An error occurred."
+msgstr ""
+
+#: admin.php:621
+msgid "Error"
+msgstr ""
+
+#: admin.php:632
+msgid "WP-AutoInsight sections"
+msgstr ""
+
+#: admin.php:707
+msgid "The previously selected AI model is no longer available. A default model has been selected based on your available API keys."
+msgstr ""
+
+#. Translators: %1$s is the API name, %2$s is the error message.
+#: auto-post.php:114
+msgid "Error in %1$s API request: %2$s"
+msgstr ""
+
+#: gpt.php:108
+msgid "Prompt exceeds model context — reduce keywords or character limit."
+msgstr ""
+
+#: includes/admin-buttons.php:36
+msgid "Create AI Post"
+msgstr ""
+
+#: includes/admin-buttons.php:48
+msgid "Create a new post using AI?"
+msgstr ""
+
+#: includes/admin-buttons.php:68
+#: includes/audio.php:739
+msgid "An error occurred"
+msgstr ""
+
+#: includes/admin-buttons.php:91
+#: includes/admin-buttons.php:95
+#: includes/ajax-handlers.php:425
+msgid "Generation failed."
+msgstr ""
+
+#: includes/admin-buttons.php:103
+msgid "Still working… check Content → Generation Log."
+msgstr ""
+
+#: includes/admin/onboarding/step-first-topic.php:21
+msgid "Create your first Topic (optional)"
+msgstr ""
+
+#: includes/admin/onboarding/step-first-topic.php:22
+msgid "Topics let WP-AutoInsight generate posts on a recurring schedule. You can add more anytime in the Topic Library."
+msgstr ""
+
+#: includes/admin/onboarding/step-first-topic.php:26
+#: includes/admin/tab-topics.php:39
+msgid "Topic name"
+msgstr ""
+
+#: includes/admin/onboarding/step-first-topic.php:32
+#: includes/admin/tab-topics.php:40
+msgid "e.g. Weekly industry roundup"
+msgstr ""
+
+#: includes/admin/onboarding/step-first-topic.php:37
+#: includes/admin/tab-topics.php:43
+msgid "Prompt"
+msgstr ""
+
+#: includes/admin/onboarding/step-first-topic.php:43
+msgid "e.g. Write a weekly roundup about {keyword}."
+msgstr ""
+
+#: includes/admin/onboarding/step-first-topic.php:48
+#: includes/admin/tab-connections-scheduling.php:32
+#: includes/admin/tab-topics.php:64
+#: includes/class-abcc-topics-list-table.php:45
+msgid "Frequency"
+msgstr ""
+
+#: includes/admin/onboarding/step-first-topic.php:50
+#: includes/admin/tab-connections-scheduling.php:39
+#: includes/admin/tab-topics.php:67
+#: includes/class-abcc-topics-list-table.php:129
+msgid "Hourly"
+msgstr ""
+
+#: includes/admin/onboarding/step-first-topic.php:51
+#: includes/admin/tab-topics.php:68
+#: includes/class-abcc-topics-list-table.php:130
+msgid "Every 2 hours"
+msgstr ""
+
+#: includes/admin/onboarding/step-first-topic.php:52
+#: includes/admin/tab-topics.php:69
+#: includes/class-abcc-topics-list-table.php:131
+msgid "Every 6 hours"
+msgstr ""
+
+#: includes/admin/onboarding/step-first-topic.php:53
+#: includes/admin/tab-connections-scheduling.php:40
+#: includes/admin/tab-topics.php:70
+#: includes/class-abcc-topics-list-table.php:132
+msgid "Daily"
+msgstr ""
+
+#: includes/admin/onboarding/step-first-topic.php:54
+#: includes/admin/tab-connections-scheduling.php:41
+#: includes/admin/tab-topics.php:71
+#: includes/class-abcc-topics-list-table.php:133
+msgid "Weekly"
+msgstr ""
+
+#: includes/admin/onboarding/step-first-topic.php:60
+#: includes/admin/onboarding/step-post-status.php:50
+#: includes/admin/onboarding/step-providers.php:331
+#: includes/admin/onboarding/step-try-audio.php:41
+msgid "Skip setup"
+msgstr ""
+
+#: includes/admin/onboarding/step-first-topic.php:61
+#: includes/admin/onboarding/step-post-status.php:51
+#: includes/admin/onboarding/step-try-audio.php:42
+msgid "Back"
+msgstr ""
+
+#: includes/admin/onboarding/step-first-topic.php:62
+#: includes/admin/onboarding/step-post-status.php:52
+#: includes/admin/onboarding/step-providers.php:333
+msgid "Continue"
+msgstr ""
+
+#: includes/admin/onboarding/step-post-status.php:17
+msgid "How should new posts be saved?"
+msgstr ""
+
+#: includes/admin/onboarding/step-post-status.php:18
+msgid "You can change this anytime in Settings."
+msgstr ""
+
+#: includes/admin/onboarding/step-post-status.php:24
+msgid "Save as drafts"
+msgstr ""
+
+#: includes/admin/onboarding/step-post-status.php:25
+msgid "Recommended. You review each post before it goes live."
+msgstr ""
+
+#: includes/admin/onboarding/step-post-status.php:29
+#: includes/admin/tab-settings-general.php:83
+msgid "Publish immediately"
+msgstr ""
+
+#: includes/admin/onboarding/step-post-status.php:30
+msgid "Posts go live as soon as they are generated."
+msgstr ""
+
+#: includes/admin/onboarding/step-post-status.php:36
+#: includes/admin/tab-content-keywords.php:193
+msgid "Content language"
+msgstr ""
+
+#: includes/admin/onboarding/step-post-status.php:38
+#: includes/admin/tab-content-keywords.php:194
+msgid "The language generated posts are written in. Defaults to your site language."
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:18
+msgid "Connect an AI Provider"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:19
+msgid "Choose one AI service to power your content generation."
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:25
+msgid "AI provider already connected via WordPress Connectors!"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:28
+msgid "Use existing connection"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:29
+msgid "Add a different key manually"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:39
+msgid "Tip: Configure your AI key once in WordPress Connectors"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:40
+msgid "WordPress 7.0 lets you manage all AI provider keys centrally at Settings > Connectors. Connectors needs the matching provider plugin installed there first. Any key you add works automatically here."
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:41
+msgid "Open Connectors settings"
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/admin/onboarding/step-providers.php:51
+#: includes/admin/onboarding/step-providers.php:108
+#: includes/admin/onboarding/step-providers.php:165
+#: includes/admin/onboarding/step-providers.php:222
+#: includes/admin/onboarding/step-providers.php:279
+msgid "%s logo"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:56
+msgid "OpenAI"
+msgstr ""
+
+#. translators: %s: model name
+#: includes/admin/onboarding/step-providers.php:57
+msgid "%s • Best for creative content"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:65
+#: includes/admin/onboarding/step-providers.php:122
+#: includes/admin/onboarding/step-providers.php:179
+msgid "API key configured in wp-config.php - excellent security! 🔒"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:69
+#: includes/admin/onboarding/step-providers.php:126
+#: includes/admin/onboarding/step-providers.php:183
+#: includes/admin/onboarding/step-providers.php:240
+#: includes/admin/onboarding/step-providers.php:295
+#: includes/onboarding.php:89
+msgid "Test Connection"
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/admin/onboarding/step-providers.php:74
+#: includes/admin/onboarding/step-providers.php:131
+#: includes/admin/onboarding/step-providers.php:188
+#: includes/admin/onboarding/step-providers.php:245
+#: includes/admin/onboarding/step-providers.php:300
+msgid "%s API key"
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/admin/onboarding/step-providers.php:74
+msgid "sk-..."
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:76
+#: includes/admin/onboarding/step-providers.php:133
+#: includes/admin/onboarding/step-providers.php:190
+#: includes/admin/onboarding/step-providers.php:247
+#: includes/admin/onboarding/step-providers.php:302
+#: includes/onboarding.php:88
+msgid "Test"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:82
+msgid "How to get your OpenAI API key"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:87
+#: includes/admin/onboarding/step-providers.php:201
+#: includes/admin/onboarding/step-providers.php:258
+#: includes/admin/onboarding/step-providers.php:313
+msgid "Visit"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:88
+msgid "Sign up for an account or log in to your existing account"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:89
+msgid "Click the \"Create new secret key\" button"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:90
+msgid "Give your key a name (e.g., \"WP-AutoInsight\")"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:91
+msgid "Copy the API key (starts with \"sk-...\")"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:95
+msgid "Important:"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:96
+msgid "You'll need to add billing information to your OpenAI account. New accounts usually get $5 in free credits."
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:113
+msgid "Claude"
+msgstr ""
+
+#. translators: %s: model name
+#: includes/admin/onboarding/step-providers.php:114
+msgid "%s • Great for analytical content"
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/admin/onboarding/step-providers.php:131
+msgid "sk-ant-api..."
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:139
+msgid "How to get your Claude API key"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:144
+msgid "Go to"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:145
+msgid "Create an account or sign in"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:146
+msgid "Navigate to \"API Keys\" in the left sidebar"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:147
+msgid "Click \"Create Key\" button"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:148
+msgid "Copy the API key (starts with \"sk-ant-api...\")"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:152
+#: includes/admin/onboarding/step-providers.php:266
+#: includes/admin/onboarding/step-providers.php:320
+msgid "Note:"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:153
+msgid "Claude requires a paid account. New users get $5 in free credits after adding a payment method."
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:170
+msgid "Google Gemini"
+msgstr ""
+
+#. translators: %s: model name
+#: includes/admin/onboarding/step-providers.php:171
+msgid "%s • Excellent for factual content"
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/admin/onboarding/step-providers.php:188
+msgid "AIza..."
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:196
+msgid "How to get your Gemini API key"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:202
+msgid "Sign in with your Google account"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:203
+msgid "Click \"Create API key\" button"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:204
+msgid "Choose \"Create API key in new project\" (recommended)"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:205
+msgid "Copy the API key (starts with \"AIza...\")"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:209
+msgid "Great news:"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:210
+msgid "Gemini offers generous free usage limits - perfect for getting started!"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:227
+msgid "Perplexity"
+msgstr ""
+
+#. translators: %s: model name
+#: includes/admin/onboarding/step-providers.php:228
+msgid "%s • Web-grounded content with citations"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:236
+#: includes/admin/onboarding/step-providers.php:291
+msgid "API key configured in wp-config.php - excellent security!"
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/admin/onboarding/step-providers.php:245
+msgid "pplx-..."
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:253
+msgid "How to get your Perplexity API key"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:259
+#: includes/admin/onboarding/step-providers.php:314
+msgid "Sign up for an account or log in"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:260
+msgid "Navigate to the API section in Settings"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:261
+msgid "Generate a new API key"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:262
+msgid "Copy the API key (starts with \"pplx-...\")"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:267
+msgid "Perplexity API requires a paid plan. Content includes web citations automatically."
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:282
+msgid "OpenRouter"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:283
+msgid "One key for hundreds of models from many vendors"
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/admin/onboarding/step-providers.php:300
+msgid "sk-or-..."
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:308
+msgid "How to get your OpenRouter API key"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:315
+msgid "Click \"Create API Key\" and give it a name"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:316
+msgid "Copy the API key (starts with \"sk-or-...\")"
+msgstr ""
+
+#: includes/admin/onboarding/step-providers.php:321
+msgid "Paid models need credits on your OpenRouter account. Free models work without credits but are limited to a few posts a day."
+msgstr ""
+
+#: includes/admin/onboarding/step-success.php:21
+msgid "Congratulations! 🎉"
+msgstr ""
+
+#: includes/admin/onboarding/step-success.php:22
+msgid "WP-AutoInsight is now set up and ready to help you create amazing content."
+msgstr ""
+
+#: includes/admin/onboarding/step-success.php:26
+msgid "Go to Dashboard"
+msgstr ""
+
+#: includes/admin/onboarding/step-success.php:29
+msgid "Go to Settings"
+msgstr ""
+
+#: includes/admin/onboarding/step-success.php:34
+msgid "What's Next?"
+msgstr ""
+
+#: includes/admin/onboarding/step-success.php:36
+msgid "Customize your keywords and categories"
+msgstr ""
+
+#: includes/admin/onboarding/step-success.php:37
+msgid "Set up automated scheduling"
+msgstr ""
+
+#: includes/admin/onboarding/step-success.php:38
+msgid "Try the audio transcription feature"
+msgstr ""
+
+#: includes/admin/onboarding/step-success.php:39
+msgid "Generate infographics for existing posts"
+msgstr ""
+
+#: includes/admin/onboarding/step-try-audio.php:30
+msgid "Turn recordings into posts"
+msgstr ""
+
+#: includes/admin/onboarding/step-try-audio.php:31
+msgid "WP-AutoInsight can transcribe audio recordings and turn them into fully formatted posts — great for podcasters, speakers, and note-takers."
+msgstr ""
+
+#: includes/admin/onboarding/step-try-audio.php:32
+msgid "Upload an audio file, let AI transcribe it, and get a draft ready to review. No microphone setup required right now."
+msgstr ""
+
+#: includes/admin/onboarding/step-try-audio.php:36
+msgid "Go to Media ▸ Audio"
+msgstr ""
+
+#: includes/admin/onboarding/step-try-audio.php:43
+#: includes/onboarding.php:91
+msgid "Finish setup"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:37
+#: includes/admin/tab-connections-api-keys.php:218
+#: includes/admin/tab-connections-api-keys.php:604
+msgid "Validate"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:68
+msgid "★ WordPress AI Connectors is available."
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:69
+msgid "Managing keys through Connectors is more secure — they're stored by WordPress, not the plugin. Connectors needs the matching provider plugin installed (Settings → Connectors → Install)."
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:71
+msgid "Manage at Settings → Connectors →"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:78
+msgid "Text Generation Providers"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:80
+#: includes/admin/tab-connections-scheduling.php:25
+#: includes/admin/tab-content-bulk.php:32
+msgid "Learn more →"
+msgstr ""
+
+#. translators: %s: word count
+#: includes/admin/tab-connections-api-keys.php:88
+msgid "Costs next to each model are estimates for one post at your current length (about %s words)."
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:109
+msgid "Via WP Connectors"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:113
+msgid "Via wp-config.php"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:124
+msgid "Manual key"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:128
+msgid "○ No connection"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:145
+msgid "Connection validated recently. Managed by WordPress."
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:147
+msgid "Managed by WordPress. Use Validate to test this connection."
+msgstr ""
+
+#. translators: %s: wp-config constant name
+#: includes/admin/tab-connections-api-keys.php:153
+msgid "The %s constant in wp-config.php is ignored while this Connectors key exists."
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:163
+msgid "Use a manual key instead"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:164
+msgid "WordPress manages this provider via Connectors. The value stored by an earlier plugin version is shown for reference only."
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:167
+msgid "WordPress manages this provider via Connectors. A value stored by an earlier plugin version is shown for reference only."
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:171
+msgid "Stored by an earlier version"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:175
+#: includes/admin/tab-connections-api-keys.php:444
+#: includes/admin/tab-connections-api-keys.php:589
+msgid "API key set in wp-config.php."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/admin/tab-connections-api-keys.php:185
+msgid "%s API Key"
+msgstr ""
+
+#. translators: %s: URL
+#: includes/admin/tab-connections-api-keys.php:195
+msgid "Get your key at %s"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:209
+#: includes/admin/tab-connections-api-keys.php:447
+#: includes/admin/tab-connections-api-keys.php:595
+msgid "Saved — enter a new key to replace it"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:209
+#: includes/admin/tab-connections-api-keys.php:595
+msgid "API Key"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:222
+#: includes/admin/tab-connections-api-keys.php:450
+#: includes/admin/tab-connections-api-keys.php:608
+msgid "Remove saved key"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:226
+msgid "Advanced: store your key in wp-config.php"
+msgstr ""
+
+#. translators: %s: PHP constant name
+#: includes/admin/tab-connections-api-keys.php:231
+msgid "For extra security, add to wp-config.php: define('%s', 'your-key');"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:246
+msgid "Citation Style"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:247
+msgid "How source citations from Perplexity appear in generated posts."
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:251
+msgid "Inline hyperlinks"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:252
+msgid "References section at bottom"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:253
+msgid "Both inline + references section"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:259
+msgid "Source Recency Filter"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:260
+msgid "Limit Perplexity sources to recent content only."
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:264
+msgid "No filter (all time)"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:265
+msgid "Last 24 hours"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:266
+msgid "Last week"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:267
+msgid "Last month"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:268
+msgid "Last year"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:277
+#: includes/admin/tab-connections-api-keys.php:465
+msgid "Models:"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:294
+msgid "Cost varies significantly per query — this model can be expensive."
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:302
+#: includes/admin/tab-connections-api-keys.php:471
+#: includes/usage.php:225
+msgid "cost unknown"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:304
+msgid "free"
+msgstr ""
+
+#. translators: %s: estimated cost of one post in US dollars
+#: includes/admin/tab-connections-api-keys.php:308
+msgid "≈$%s per post"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:329
+msgid "Find another model in the catalog"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:331
+msgid "Advanced: add a model by ID"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:339
+msgid "Search OpenRouter models"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:341
+msgid "Search by name or ID, e.g. llama or deepseek"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:345
+msgid "For a model the provider released before this plugin listed it. The ID must match the provider's API exactly; a wrong ID fails with a \"model not found\" error. No price is known for models added here, so their cost shows as unknown."
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:347
+#: includes/admin/tab-connections-api-keys.php:423
+msgid "Model ID"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:349
+msgid "Display name"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:351
+#: includes/admin/tab-connections-api-keys.php:430
+msgid "Context window (tokens)"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:353
+#: includes/admin/tab-connections-api-keys.php:434
+msgid "Max output (tokens)"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:355
+msgid "Add model"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:389
+msgid "Custom OpenAI-compatible endpoint"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:390
+msgid "(advanced)"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:393
+msgid "For Ollama, Groq, DeepSeek, Mistral, Together and other services that speak the OpenAI chat API. You are responsible for this provider's terms and for how it handles the prompts and posts sent to it."
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:397
+#: includes/ajax-handlers.php:316
+#: includes/custom-endpoint.php:347
+#: includes/onboarding.php:238
+msgid "Only a network administrator can change the custom endpoint."
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:399
+msgid "Endpoint:"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:404
+msgid "Base URL"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:409
+msgid "The address that ends before /chat/completions. It must start with https:// unless it is a local endpoint. WordPress only allows public endpoints on ports 443 and 8080. Leave empty to turn the custom endpoint off."
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:413
+msgid "Local endpoint"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:417
+msgid "Allow an address on this server or its private network"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:419
+msgid "\"localhost\" means the server WordPress runs on, not your own computer. A local endpoint may use http:// and may run without a key."
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:437
+msgid "Check the model's documentation. Numbers that are too high make long posts fail; numbers that are too low cut them short."
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:441
+msgid "API key"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:447
+msgid "API key (optional for a local endpoint)"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:454
+msgid "The key is sent only to the address above. Redirects are not followed, so it cannot be passed on to another host."
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:462
+msgid "Validate checks three things in order: the endpoint answers, it accepts the key, and the model returns text."
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:476
+msgid "Add the API key to use this endpoint. Only a local endpoint may run without one."
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:518
+msgid "If my primary provider fails, also try…"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:519
+msgid "Used only for text generation. Images keep their own provider settings."
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:523
+msgid "Add a second provider's key above to enable fallback. When the primary hits a rate limit, an outage, or a network error, the post is retried once on the fallback."
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:527
+msgid "Provider"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:529
+msgid "Nothing — fail immediately"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:535
+#: includes/admin/tab-content-keywords.php:37
+#: includes/admin/tab-content-log.php:39
+#: includes/admin/tab-dashboard.php:173
+#: includes/admin/tab-dashboard.php:218
+#: includes/admin/tab-topics.php:86
+#: includes/class-abcc-topics-list-table.php:46
+#: includes/meta-boxes.php:78
+msgid "Model"
+msgstr ""
+
+#. translators: 1: provider name, 2: model name
+#: includes/admin/tab-connections-api-keys.php:550
+msgid "Suggested from your saved keys: %1$s, %2$s."
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:558
+msgid "Use this"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:564
+msgid "Fallback kicks in for rate limits, provider outages, and network errors. It does not retry invalid keys or prompts that are too long — those need your attention."
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:570
+msgid "Image-only Providers"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:584
+msgid "(Image generation only)"
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:585
+msgid "Stability AI is used only for featured images and infographics, not text generation."
+msgstr ""
+
+#: includes/admin/tab-connections-api-keys.php:616
+msgid "Save Connection Settings"
+msgstr ""
+
+#: includes/admin/tab-connections-scheduling.php:23
+msgid "Automated Post Generation"
+msgstr ""
+
+#: includes/admin/tab-connections-scheduling.php:28
+msgid "This is the legacy single-prompt schedule. Topics (the Topics tab) replace it and will become the only scheduler in a future version."
+msgstr ""
+
+#: includes/admin/tab-connections-scheduling.php:33
+msgid "How often the plugin automatically generates a post (saved as draft or published per your Settings → General default). Uses WP-Cron — your site must receive traffic for cron to fire reliably."
+msgstr ""
+
+#: includes/admin/tab-connections-scheduling.php:38
+msgid "Disabled"
+msgstr ""
+
+#: includes/admin/tab-connections-scheduling.php:56
+msgid "Email Notifications"
+msgstr ""
+
+#: includes/admin/tab-connections-scheduling.php:57
+msgid "Send an email to the admin address when a scheduled post is created."
+msgstr ""
+
+#: includes/admin/tab-connections-scheduling.php:64
+msgid "Send email when a scheduled post is created"
+msgstr ""
+
+#. translators: 1: human time diff, 2: next run date
+#: includes/admin/tab-connections-scheduling.php:76
+#: includes/admin/tab-dashboard.php:273
+msgid "Next post in %1$s — %2$s"
+msgstr ""
+
+#: includes/admin/tab-connections-scheduling.php:81
+#: includes/admin/tab-dashboard.php:281
+msgid "Group:"
+msgstr ""
+
+#: includes/admin/tab-connections-scheduling.php:84
+#: includes/admin/tab-content-bulk.php:82
+#: includes/admin/tab-dashboard.php:284
+msgid "Model:"
+msgstr ""
+
+#: includes/admin/tab-connections-scheduling.php:90
+msgid "Scheduler is currently disabled. Select a frequency above to enable it."
+msgstr ""
+
+#: includes/admin/tab-connections-scheduling.php:93
+msgid "Save Scheduling Settings"
+msgstr ""
+
+#: includes/admin/tab-connections.php:14
+msgid "API Keys & Connections"
+msgstr ""
+
+#: includes/admin/tab-connections.php:15
+msgid "Scheduling"
+msgstr ""
+
+#: includes/admin/tab-content-bulk.php:29
+#: includes/admin/tab-content.php:17
+#: includes/admin/tab-dashboard.php:422
+msgid "Bulk Generate"
+msgstr ""
+
+#: includes/admin/tab-content-bulk.php:30
+msgid "Generate one post per keyword. Posts are created sequentially to respect API rate limits. Using draft mode is strongly recommended for bulk runs."
+msgstr ""
+
+#: includes/admin/tab-content-bulk.php:39
+msgid "No keyword groups configured yet. Bulk uses the keywords you paste below; for recurring posts, add a group first."
+msgstr ""
+
+#: includes/admin/tab-content-bulk.php:54
+msgid "Go to Content → Keywords →"
+msgstr ""
+
+#: includes/admin/tab-content-bulk.php:63
+#: includes/admin/tab-content-keywords.php:89
+msgid "Keywords (one per line)"
+msgstr ""
+
+#: includes/admin/tab-content-bulk.php:65
+msgid "artificial intelligence&#10;content marketing tips&#10;WordPress SEO guide"
+msgstr ""
+
+#: includes/admin/tab-content-bulk.php:68
+msgid "Or upload a .txt file:"
+msgstr ""
+
+#: includes/admin/tab-content-bulk.php:75
+msgid "Template:"
+msgstr ""
+
+#: includes/admin/tab-content-bulk.php:97
+msgid "Create as draft (recommended for bulk runs)"
+msgstr ""
+
+#: includes/admin/tab-content-bulk.php:98
+msgid "Draft mode lets you review all generated posts before publishing. Strongly recommended when generating multiple posts at once."
+msgstr ""
+
+#: includes/admin/tab-content-bulk.php:105
+msgid "Generate 0 Posts"
+msgstr ""
+
+#: includes/admin/tab-content-bulk.php:110
+msgid "Progress"
+msgstr ""
+
+#: includes/admin/tab-content-bulk.php:114
+msgid "Keyword"
+msgstr ""
+
+#: includes/admin/tab-content-bulk.php:115
+#: includes/admin/tab-content-log.php:37
+#: includes/class-abcc-topics-list-table.php:47
+msgid "Status"
+msgstr ""
+
+#: includes/admin/tab-content-bulk.php:116
+#: includes/admin/tab-content-log.php:44
+msgid "Result"
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:34
+#: includes/admin/tab-settings.php:16
+msgid "Advanced"
+msgstr ""
+
+#. translators: %s: current global model name
+#: includes/admin/tab-content-keywords.php:43
+msgid "Use default (%s)"
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:57
+msgid "Only providers with a saved key are listed. Add a key under Connections → API Keys to see more."
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:60
+msgid "Length (tokens)"
+msgstr ""
+
+#. translators: %d: current global length
+#: includes/admin/tab-content-keywords.php:64
+msgid "Default (%d)"
+msgstr ""
+
+#. translators: %d: current global length
+#: includes/admin/tab-content-keywords.php:65
+msgid "Leave blank to use your global length. 100 tokens is about 75 words."
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:84
+msgid "Group Name"
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:85
+msgid "Remove Group"
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:91
+msgid "One keyword from this group is picked at random for each generated post. Use {keyword} in your template to insert the chosen keyword, or {keywords} for the full comma-separated list."
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:94
+msgid "Target Category"
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:98
+#: includes/admin/tab-content-log.php:41
+#: includes/admin/tab-dashboard.php:169
+#: includes/meta-boxes.php:82
+msgid "Template"
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:118
+msgid "Keyword Groups"
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:119
+msgid "Organize keywords into groups. Each group can target a specific category and use a specific template. The scheduler rotates through groups automatically."
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:121
+msgid "Each keyword group can have its own category and content template. Scheduled generation will rotate through these groups."
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:133
+msgid "+ Add Group"
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:138
+msgid "Content Templates"
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:139
+msgid "Templates define the prompt pattern sent to the AI. Available placeholders: {keyword} (one keyword randomly picked from the group for this post), {keywords} (full comma-separated list), {title}, {tone}, {site_name}, {category}, {word_count}."
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:150
+msgid "(built-in, read-only)"
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:155
+msgid "Template name"
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:165
+msgid "+ Add Template"
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:170
+msgid "Writing Style"
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:171
+msgid "SEO metadata and draft-first defaults are in Settings → General → Content Defaults."
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:176
+msgid "Tone"
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:177
+msgid "The writing tone applied to all generated content. \"Custom\" lets you describe your own tone."
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:181
+msgid "Professional & formal"
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:182
+msgid "Conversational & relaxed"
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:183
+msgid "Warm & approachable"
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:184
+#: includes/images.php:502
+msgid "Custom…"
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:187
+msgid "Describe your tone…"
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:209
+msgid "Audience"
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:210
+msgid "Who the posts are written for. Leave empty to describe readers by the post's category or keyword."
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:215
+msgid "e.g. first-time home buyers in Brazil"
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:220
+msgid "Writing Style saves by itself as you change it. Keyword groups and templates are saved by the button below."
+msgstr ""
+
+#: includes/admin/tab-content-keywords.php:221
+msgid "Save Groups and Templates"
+msgstr ""
+
+#: includes/admin/tab-content-log.php:14
+#: includes/admin/tab-content.php:18
+msgid "Generation Log"
+msgstr ""
+
+#: includes/admin/tab-content-log.php:17
+msgid "Show:"
+msgstr ""
+
+#: includes/admin/tab-content-log.php:20
+msgid "All jobs"
+msgstr ""
+
+#: includes/admin/tab-content-log.php:22
+#: includes/admin/tab-dashboard.php:532
+#: includes/class-abcc-job.php:674
+msgid "Running"
+msgstr ""
+
+#: includes/admin/tab-content-log.php:24
+#: includes/class-abcc-job.php:675
+#: includes/class-abcc-job.php:937
+msgid "Succeeded"
+msgstr ""
+
+#: includes/admin/tab-content-log.php:28
+msgid "Auto-refresh"
+msgstr ""
+
+#: includes/admin/tab-content-log.php:31
+msgid "Refresh now"
+msgstr ""
+
+#: includes/admin/tab-content-log.php:38
+#: includes/admin/tab-dashboard.php:165
+#: includes/admin/tab-dashboard.php:185
+msgid "Source"
+msgstr ""
+
+#: includes/admin/tab-content-log.php:40
+msgid "Keywords Used"
+msgstr ""
+
+#: includes/admin/tab-content-log.php:42
+msgid "Created"
+msgstr ""
+
+#: includes/admin/tab-content-log.php:43
+msgid "Runtime"
+msgstr ""
+
+#: includes/admin/tab-content-log.php:52
+msgid "The latest jobs update automatically while generation runs in the background."
+msgstr ""
+
+#: includes/admin/tab-content.php:16
+msgid "Keywords & Templates"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:102
+msgid "Next post will use"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:112
+msgid "Connect a provider to start generating."
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:125
+msgid "Connect a provider →"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:130
+msgid "Choose what to write about."
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:143
+msgid "Add a keyword group →"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:157
+msgid "or create a Topic →"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:177
+#: includes/admin/tab-dashboard.php:232
+msgid "Save as"
+msgstr ""
+
+#. translators: %s: Draft or Publish
+#: includes/admin/tab-dashboard.php:178
+#: includes/admin/tab-dashboard.php:235
+#: includes/admin/tab-topics.php:79
+msgid "Publish"
+msgstr ""
+
+#. translators: %s: Draft or Publish
+#: includes/admin/tab-dashboard.php:178
+#: includes/admin/tab-dashboard.php:234
+#: includes/admin/tab-topics.php:79
+msgid "Draft"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:188
+msgid "Keyword groups"
+msgstr ""
+
+#. translators: %d: group number
+#: includes/admin/tab-dashboard.php:195
+msgid "Group %d"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:201
+#: includes/admin/tab-dashboard.php:401
+#: includes/hooks.php:179
+msgid "Topics"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:239
+msgid "Facts to use (optional)"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:240
+msgid "Product details, numbers, dates or links this post may rely on."
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:242
+msgid "Your Source choice sticks as the default for next time. Model, Save-as and Facts apply to this post only — your global settings are unchanged."
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:247
+msgid "⚡ Generate Now"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:249
+msgid "One click runs with exactly what is shown."
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:266
+msgid "Automation Status"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:302
+msgid "Change schedule →"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:310
+msgid "AI features are turned off for this site, so topics are paused until they are turned back on."
+msgstr ""
+
+#. translators: %s: how long ago the run was due, e.g. "3 hours"
+#: includes/admin/tab-dashboard.php:318
+msgid "Topic run overdue by %s. WP-Cron has not fired; see Connections > Scheduling for the external cron tip."
+msgstr ""
+
+#. translators: %s: topic name
+#: includes/admin/tab-dashboard.php:329
+msgid "Topic run due now: %s. The hourly scheduler picks it up shortly."
+msgstr ""
+
+#. translators: 1: human time diff, 2: topic name
+#: includes/admin/tab-dashboard.php:340
+msgid "Next topic run in %1$s — %2$s"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:359
+msgid "Manage topics →"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:363
+msgid "Scheduler is off. No posts are queued."
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:379
+msgid "Set up schedule →"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:387
+msgid "Everything you can do"
+msgstr ""
+
+#. translators: %d: number of topics
+#: includes/admin/tab-dashboard.php:405
+msgid "%d active"
+msgid_plural "%d active"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/tab-dashboard.php:423
+msgid "Paste a list → drafts"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:426
+msgid "Post from Audio"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:427
+msgid "Open an audio file in the Media Library"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:432
+#: includes/admin/tab-dashboard.php:437
+msgid "SEO Refresh"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:433
+msgid "Needs Yoast, Rank Math or a similar SEO plugin"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:438
+msgid "Select posts → Bulk actions"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:454
+msgid "Featured Images"
+msgstr ""
+
+#. translators: %s: On or Off
+#: includes/admin/tab-dashboard.php:456
+#: includes/admin/tab-dashboard.php:474
+#: includes/admin/tab-topics.php:105
+msgid "On"
+msgstr ""
+
+#. translators: %s: human time diff
+#. translators: %s: On or Off
+#: includes/admin/tab-dashboard.php:456
+#: includes/admin/tab-dashboard.php:474
+#: includes/admin/tab-dashboard.php:495
+#: includes/admin/tab-topics.php:105
+msgid "Off"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:472
+#: includes/admin/tab-media.php:16
+msgid "Infographics"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:490
+msgid "Schedule"
+msgstr ""
+
+#. translators: %s: human time diff
+#: includes/admin/tab-dashboard.php:494
+msgid "Next in %s"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:511
+msgid "Providers"
+msgstr ""
+
+#. translators: %d: number of connected providers
+#: includes/admin/tab-dashboard.php:515
+msgid "%d connected"
+msgid_plural "%d connected"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/tab-dashboard.php:522
+msgid "At a glance"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:528
+msgid "Recent Activity"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:529
+msgid "Filter by status"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:530
+msgid "All"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:548
+msgid "View full log →"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:552
+msgid "No generation jobs yet. Use the Composer above to create your first post."
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:578
+msgid "ago"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:582
+#: includes/class-abcc-job.php:849
+#: includes/class-abcc-job.php:955
+#: includes/class-abcc-plugin.php:239
+#: includes/class-abcc-topics-list-table.php:83
+msgid "Edit"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:596
+msgid "No jobs match the selected filter."
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:602
+msgid "Provider Health"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:607
+msgid "Connected"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:608
+msgid "Not verified recently"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:609
+msgid "Not working"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:610
+msgid "No key"
+msgstr ""
+
+#. translators: %s: human-readable time since last check
+#: includes/admin/tab-dashboard.php:617
+msgid "Last checked: %s ago"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:631
+#: includes/ajax-handlers.php:335
+#: includes/providers.php:1215
+#: includes/providers.php:1262
+msgid "Connection failed"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:632
+msgid "The last connection check failed."
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:636
+msgid "Check it under Connections → API Keys"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:655
+msgid "Manage connections →"
+msgstr ""
+
+#. translators: %s: version number
+#: includes/admin/tab-dashboard.php:666
+msgid "Version %s"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:675
+msgid "Documentation"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:681
+msgid "Support Forum"
+msgstr ""
+
+#: includes/admin/tab-dashboard.php:687
+msgid "GitHub"
+msgstr ""
+
+#: includes/admin/tab-media-audio.php:42
+msgid "Audio Transcription"
+msgstr ""
+
+#: includes/admin/tab-media-audio.php:46
+msgid "Enable Audio Transcription"
+msgstr ""
+
+#: includes/admin/tab-media-audio.php:47
+msgid "Allows converting audio files to blog posts using OpenAI transcription. Files must be under 25MB."
+msgstr ""
+
+#: includes/admin/tab-media-audio.php:54
+msgid "Enable audio transcription feature"
+msgstr ""
+
+#: includes/admin/tab-media-audio.php:60
+msgid "Supported Formats"
+msgstr ""
+
+#: includes/admin/tab-media-audio.php:61
+msgid "OpenAI transcription supports most common audio formats. Restrict this list if you want to limit what users can upload."
+msgstr ""
+
+#: includes/admin/tab-media-audio.php:76
+msgid "Transcription Language"
+msgstr ""
+
+#: includes/admin/tab-media-audio.php:78
+msgid "Auto-detect lets OpenAI determine the language. Specifying a language improves accuracy."
+msgstr ""
+
+#: includes/admin/tab-media-audio.php:92
+msgid "Default audio mode"
+msgstr ""
+
+#: includes/admin/tab-media-audio.php:99
+msgid "Transcript + AI intro (keeps your words, adds a title and a short intro)"
+msgstr ""
+
+#: includes/admin/tab-media-audio.php:105
+msgid "Full rewrite (AI turns the recording into a polished article)"
+msgstr ""
+
+#: includes/admin/tab-media-audio.php:112
+#: includes/admin/tab-media-infographics.php:52
+msgid "How it works"
+msgstr ""
+
+#: includes/admin/tab-media-audio.php:114
+msgid "Upload an audio file to the Media Library and open it (Media → Library → the file)."
+msgstr ""
+
+#: includes/admin/tab-media-audio.php:115
+msgid "In the Save box, click \"Create Post from Audio\" or \"Transcribe Only\"."
+msgstr ""
+
+#: includes/admin/tab-media-audio.php:116
+msgid "The audio player is embedded in the generated post."
+msgstr ""
+
+#: includes/admin/tab-media-audio.php:118
+msgid "Audio files must be under 25MB (the OpenAI transcription limit). Longer files may take several minutes."
+msgstr ""
+
+#: includes/admin/tab-media-audio.php:121
+msgid "Save Audio Settings"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:28
+msgid "Featured Image Generation"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:32
+msgid "Generate Featured Images"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:33
+msgid "When enabled, a featured image is automatically generated and attached to every new post."
+msgstr ""
+
+#: includes/admin/tab-media-images.php:40
+msgid "Generate featured image for each post"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:46
+msgid "Preferred Image Provider"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:47
+msgid "\"Auto\" picks the image provider that matches your text model, then falls back to any provider with a key. OpenAI uses GPT Image, Google uses Gemini image generation, Stability AI needs its own key."
+msgstr ""
+
+#: includes/admin/tab-media-images.php:53
+msgid "Auto (follows text model)"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:54
+#: includes/admin/tab-media-infographics.php:43
+msgid "OpenAI (GPT Image)"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:55
+#: includes/admin/tab-media-infographics.php:44
+msgid "Gemini (Google)"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:56
+#: includes/admin/tab-media-infographics.php:45
+msgid "Stability AI"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:70
+msgid "(no key — add one under Connections)"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:79
+msgid "Image Style"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:80
+msgid "Appended to every featured-image prompt as \"Style: …\". Pick a preset or describe your own look."
+msgstr ""
+
+#: includes/admin/tab-media-images.php:90
+msgid "Custom image style description"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:92
+msgid "vintage travel poster, muted palette"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:93
+msgid "Describe the look you want, e.g. \"vintage travel poster, muted palette\". Saved when you click Save Changes."
+msgstr ""
+
+#: includes/admin/tab-media-images.php:99
+msgid "Provider Options"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:100
+msgid "— showing settings for the active provider only"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:107
+msgid "OpenAI Image Model"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:108
+msgid "OpenAI retired GPT Image 1 on October 23, 2026; saved selections of retired models are sent as their replacement automatically. Using a GPT Image model requires API organization verification on your OpenAI account."
+msgstr ""
+
+#: includes/admin/tab-media-images.php:120
+msgid "OpenAI Image Size"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:121
+msgid "GPT Image supported resolutions."
+msgstr ""
+
+#: includes/admin/tab-media-images.php:125
+#: includes/admin/tab-media-images.php:183
+msgid "1024×1024 (Square)"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:126
+#: includes/admin/tab-media-images.php:184
+msgid "1536×1024 (Wide)"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:127
+#: includes/admin/tab-media-images.php:185
+msgid "1024×1536 (Tall)"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:133
+msgid "OpenAI Image Quality"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:137
+msgid "Low"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:138
+msgid "Medium"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:139
+msgid "High"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:150
+msgid "Gemini Image Model"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:162
+msgid "Gemini Image Resolution"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:179
+msgid "Stability AI Image Size"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:195
+msgid "Alt Text"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:196
+msgid "Auto-generated alt text format: \"{post title} – {primary keyword}\". Improves SEO and accessibility."
+msgstr ""
+
+#: includes/admin/tab-media-images.php:202
+msgid "Auto-generate alt text ({title} – {keyword})"
+msgstr ""
+
+#: includes/admin/tab-media-images.php:208
+msgid "Save Image Settings"
+msgstr ""
+
+#: includes/admin/tab-media-infographics.php:18
+msgid "Infographic Generation"
+msgstr ""
+
+#: includes/admin/tab-media-infographics.php:22
+msgid "Enable Infographic Generation"
+msgstr ""
+
+#: includes/admin/tab-media-infographics.php:23
+msgid "When enabled, a \"Create Infographic\" button appears in the post editor sidebar for published posts."
+msgstr ""
+
+#: includes/admin/tab-media-infographics.php:30
+msgid "Enable infographic generation feature"
+msgstr ""
+
+#: includes/admin/tab-media-infographics.php:36
+msgid "Image Provider"
+msgstr ""
+
+#: includes/admin/tab-media-infographics.php:37
+msgid "Which image provider to use for infographic generation. \"Follow featured image setting\" uses whatever is configured in the Images sub-tab."
+msgstr ""
+
+#: includes/admin/tab-media-infographics.php:42
+msgid "Follow Featured Image setting"
+msgstr ""
+
+#: includes/admin/tab-media-infographics.php:54
+msgid "Open any published post in the editor."
+msgstr ""
+
+#: includes/admin/tab-media-infographics.php:55
+msgid "Click \"Create Infographic\" in the post editor sidebar."
+msgstr ""
+
+#: includes/admin/tab-media-infographics.php:56
+msgid "The AI analyzes the post and generates a visual infographic."
+msgstr ""
+
+#: includes/admin/tab-media-infographics.php:57
+msgid "The result is saved to your Media Library."
+msgstr ""
+
+#: includes/admin/tab-media-infographics.php:61
+msgid "Save Infographic Settings"
+msgstr ""
+
+#: includes/admin/tab-media.php:14
+msgid "Images"
+msgstr ""
+
+#: includes/admin/tab-media.php:15
+msgid "Audio"
+msgstr ""
+
+#: includes/admin/tab-settings-advanced.php:18
+msgid "Debug & Diagnostics"
+msgstr ""
+
+#: includes/admin/tab-settings-advanced.php:22
+msgid "Debug Logging"
+msgstr ""
+
+#: includes/admin/tab-settings-advanced.php:23
+msgid "Writes detailed API request/response logs to wp-content/debug.log. Requires WP_DEBUG enabled in wp-config.php. Disable after troubleshooting."
+msgstr ""
+
+#: includes/admin/tab-settings-advanced.php:30
+msgid "Enable debug logging to wp-content/debug.log"
+msgstr ""
+
+#: includes/admin/tab-settings-advanced.php:37
+msgid "Plugin & Migration Status"
+msgstr ""
+
+#: includes/admin/tab-settings-advanced.php:40
+msgid "Plugin version:"
+msgstr ""
+
+#: includes/admin/tab-settings-advanced.php:44
+msgid "Settings schema:"
+msgstr ""
+
+#: includes/admin/tab-settings-advanced.php:48
+msgid "WP Connectors:"
+msgstr ""
+
+#: includes/admin/tab-settings-advanced.php:49
+msgid "Available"
+msgstr ""
+
+#: includes/admin/tab-settings-advanced.php:49
+msgid "Not available"
+msgstr ""
+
+#: includes/admin/tab-settings-advanced.php:67
+msgid "Export Settings as JSON"
+msgstr ""
+
+#: includes/admin/tab-settings-advanced.php:69
+msgid "A copy of your settings for your records. There is no import yet; keys are never included."
+msgstr ""
+
+#: includes/admin/tab-settings-advanced.php:75
+msgid "Restart setup wizard"
+msgstr ""
+
+#: includes/admin/tab-settings-advanced.php:78
+msgid "Reopens the setup wizard. Your settings and API keys are kept."
+msgstr ""
+
+#: includes/admin/tab-settings-advanced.php:84
+msgid "Support this plugin"
+msgstr ""
+
+#: includes/admin/tab-settings-advanced.php:89
+msgid "Support on Ko-fi"
+msgstr ""
+
+#: includes/admin/tab-settings-advanced.php:95
+msgid "Work With Me"
+msgstr ""
+
+#: includes/admin/tab-settings-advanced.php:103
+msgid "Danger Zone"
+msgstr ""
+
+#: includes/admin/tab-settings-advanced.php:106
+msgid "Reset all plugin settings to their defaults? Your API keys and the custom endpoint are kept. Are you sure?"
+msgstr ""
+
+#: includes/admin/tab-settings-advanced.php:107
+msgid "Reset All Settings"
+msgstr ""
+
+#: includes/admin/tab-settings-advanced.php:111
+msgid "This will delete all generation job history. Are you sure?"
+msgstr ""
+
+#: includes/admin/tab-settings-advanced.php:112
+msgid "Delete All Generation History"
+msgstr ""
+
+#: includes/admin/tab-settings-advanced.php:115
+msgid "Reset keeps your API keys; use \"Remove saved key\" under Connections to delete one."
+msgstr ""
+
+#: includes/admin/tab-settings-general.php:23
+msgid "Post Types"
+msgstr ""
+
+#: includes/admin/tab-settings-general.php:25
+msgid "Show AI generation tools on these post types."
+msgstr ""
+
+#: includes/admin/tab-settings-general.php:26
+msgid "Controls which post type edit screens show the \"Generate with AI\" meta boxes and buttons."
+msgstr ""
+
+#: includes/admin/tab-settings-general.php:37
+msgid "At least one post type is required."
+msgstr ""
+
+#: includes/admin/tab-settings-general.php:39
+msgid "Content Defaults"
+msgstr ""
+
+#: includes/admin/tab-settings-general.php:43
+msgid "Content Length"
+msgstr ""
+
+#: includes/admin/tab-settings-general.php:44
+msgid "How long a post should be. The model is asked to aim for this many words and to finish inside it. Longer posts cost more: the estimate under the slider follows your choice."
+msgstr ""
+
+#. translators: %s: approximate word count
+#: includes/admin/tab-settings-general.php:53
+#: includes/admin/tab-settings-general.php:57
+msgid "about %s words"
+msgstr ""
+
+#: includes/admin/tab-settings-general.php:67
+msgid "New Post Status"
+msgstr ""
+
+#: includes/admin/tab-settings-general.php:68
+msgid "How generated posts are saved. Draft is recommended — it lets you review content before it goes live."
+msgstr ""
+
+#: includes/admin/tab-settings-general.php:76
+msgid "Save as draft for review"
+msgstr ""
+
+#: includes/admin/tab-settings-general.php:89
+msgid "SEO Metadata"
+msgstr ""
+
+#: includes/admin/tab-settings-general.php:90
+msgid "Generate SEO title, description, and focus keyword for each post using the active SEO plugin (Yoast or RankMath)."
+msgstr ""
+
+#: includes/admin/tab-settings-general.php:97
+msgid "Generate SEO metadata automatically"
+msgstr ""
+
+#: includes/admin/tab-settings-general.php:103
+#: includes/admin/tab-topics.php:102
+msgid "Answer-focused structure"
+msgstr ""
+
+#: includes/admin/tab-settings-general.php:104
+msgid "Structures posts for AI answer engines. It does not promise rankings or citations, and search engines need no special markup for their AI features."
+msgstr ""
+
+#: includes/admin/tab-settings-general.php:111
+msgid "Use question headings, key takeaways and a short FAQ"
+msgstr ""
+
+#: includes/admin/tab-settings-general.php:114
+msgid "Question headings answered up front, three key takeaways and a short FAQ, all inside the post length. Best for how-to and reference posts; leave it off for opinion, news and announcements. Not applied to posts under about 400 words. Topics can override this."
+msgstr ""
+
+#: includes/admin/tab-settings-general.php:120
+msgid "Save General Settings"
+msgstr ""
+
+#: includes/admin/tab-settings-permissions.php:21
+msgid "Who can use AI generation tools?"
+msgstr ""
+
+#: includes/admin/tab-settings-permissions.php:22
+msgid "Controls which user roles see the AI generation buttons and meta boxes in the post editor."
+msgstr ""
+
+#: includes/admin/tab-settings-permissions.php:28
+msgid "Administrators"
+msgstr ""
+
+#: includes/admin/tab-settings-permissions.php:29
+msgid "Editors"
+msgstr ""
+
+#: includes/admin/tab-settings-permissions.php:30
+msgid "Authors"
+msgstr ""
+
+#: includes/admin/tab-settings-permissions.php:31
+msgid "Contributors"
+msgstr ""
+
+#: includes/admin/tab-settings-permissions.php:42
+msgid "(always enabled)"
+msgstr ""
+
+#: includes/admin/tab-settings-permissions.php:48
+msgid "Custom roles given the prompt_ai capability by a role manager plugin keep their access."
+msgstr ""
+
+#: includes/admin/tab-settings-permissions.php:53
+msgid "On WordPress 7.0+, this also controls access via the WP AI Connectors permission system."
+msgstr ""
+
+#: includes/admin/tab-settings-permissions.php:57
+msgid "Save Permission Settings"
+msgstr ""
+
+#: includes/admin/tab-settings.php:14
+msgid "General"
+msgstr ""
+
+#: includes/admin/tab-settings.php:15
+msgid "Permissions"
+msgstr ""
+
+#: includes/admin/tab-topics.php:26
+msgid "Topic saved."
+msgstr ""
+
+#: includes/admin/tab-topics.php:28
+msgid "Topic Library"
+msgstr ""
+
+#: includes/admin/tab-topics.php:30
+msgid "Topics are reusable prompts that generate posts on their own schedule. Each topic runs independently — pause, resume, or trigger them manually at any time."
+msgstr ""
+
+#: includes/admin/tab-topics.php:34
+#: includes/class-abcc-plugin.php:274
+msgid "Add Topic"
+msgstr ""
+
+#: includes/admin/tab-topics.php:45
+msgid "e.g. Write a practical guide to one aspect of container gardening for beginners."
+msgstr ""
+
+#: includes/admin/tab-topics.php:46
+msgid "What each post should be about. Every run writes a new post from this prompt, so pick a subject with room for many angles."
+msgstr ""
+
+#: includes/admin/tab-topics.php:50
+msgid "Focus keywords"
+msgstr ""
+
+#: includes/admin/tab-topics.php:52
+msgid "One per line. Leave empty to use the topic name."
+msgstr ""
+
+#: includes/admin/tab-topics.php:53
+msgid "Used for {keyword} and the SEO focus keyword. The topic name is only a label when keywords are set."
+msgstr ""
+
+#: includes/admin/tab-topics.php:57
+msgid "Facts to use"
+msgstr ""
+
+#: includes/admin/tab-topics.php:59
+msgid "Optional. Product details, numbers, dates or links the article may rely on."
+msgstr ""
+
+#: includes/admin/tab-topics.php:60
+msgid "The model is told to build on these facts and to cite only links that appear here. Without them it is told not to invent statistics, quotes or prices."
+msgstr ""
+
+#: includes/admin/tab-topics.php:76
+msgid "Post status"
+msgstr ""
+
+#. translators: %s: Draft or Publish
+#. translators: %s: On or Off
+#: includes/admin/tab-topics.php:79
+#: includes/admin/tab-topics.php:105
+msgid "Use global setting (currently: %s)"
+msgstr ""
+
+#. translators: %s: Draft or Publish
+#: includes/admin/tab-topics.php:80
+msgid "Always draft"
+msgstr ""
+
+#: includes/admin/tab-topics.php:81
+msgid "Always publish"
+msgstr ""
+
+#: includes/admin/tab-topics.php:89
+msgid "Use global model"
+msgstr ""
+
+#. translators: %s: On or Off
+#: includes/admin/tab-topics.php:106
+msgid "On for this topic"
+msgstr ""
+
+#: includes/admin/tab-topics.php:107
+msgid "Off for this topic"
+msgstr ""
+
+#: includes/admin/tab-topics.php:109
+msgid "Question headings answered up front, key takeaways and a short FAQ. Good for how-to and reference topics; a poor fit for opinion, news and announcements."
+msgstr ""
+
+#: includes/admin/tab-topics.php:114
+msgid "Save Topic"
+msgstr ""
+
+#: includes/admin/tab-topics.php:115
+msgid "Cancel"
+msgstr ""
+
+#: includes/ajax-handlers.php:21
+#: includes/ajax-handlers.php:154
+#: includes/ajax-handlers.php:366
+#: includes/ajax-handlers.php:494
+#: includes/ajax-handlers.php:571
+#: includes/ajax-handlers.php:614
+#: includes/ajax-handlers.php:646
+#: includes/ajax-handlers.php:678
+#: includes/ajax-handlers.php:822
+#: includes/ajax-handlers.php:1013
+#: includes/audio.php:306
+#: includes/audio.php:767
+#: includes/audio.php:782
+#: includes/custom-models.php:236
+#: includes/custom-models.php:285
+#: includes/onboarding.php:228
+#: includes/onboarding.php:301
+#: includes/onboarding.php:320
+#: includes/onboarding.php:360
+#: includes/onboarding.php:381
+#: includes/openrouter.php:613
+#: includes/review-notice.php:143
+msgid "Permission denied."
+msgstr ""
+
+#: includes/ajax-handlers.php:34
+msgid "Invalid post type requested."
+msgstr ""
+
+#: includes/ajax-handlers.php:38
+msgid "This post type is not enabled for manual generation."
+msgstr ""
+
+#: includes/ajax-handlers.php:42
+msgid "You do not have permission to create this post type."
+msgstr ""
+
+#: includes/ajax-handlers.php:114
+msgid "Your post is in the queue."
+msgstr ""
+
+#: includes/ajax-handlers.php:116
+msgid "Your post is in the queue. Your role cannot publish this post type, so it will be saved as a draft."
+msgstr ""
+
+#: includes/ajax-handlers.php:143
+#: includes/infographic.php:99
+msgid "Security check failed"
+msgstr ""
+
+#: includes/ajax-handlers.php:149
+#: includes/ajax-handlers.php:489
+#: includes/ajax-handlers.php:566
+msgid "Invalid post ID"
+msgstr ""
+
+#: includes/ajax-handlers.php:161
+#: includes/ajax-handlers.php:501
+msgid "You do not have permission to edit this post."
+msgstr ""
+
+#: includes/ajax-handlers.php:172
+#: includes/infographic.php:123
+msgid "Post not found"
+msgstr ""
+
+#: includes/ajax-handlers.php:180
+#: includes/infographic.php:131
+msgid "API key not configured"
+msgstr ""
+
+#: includes/ajax-handlers.php:194
+msgid "This post has nothing to rewrite yet. Add some text first."
+msgstr ""
+
+#: includes/ajax-handlers.php:239
+msgid "The rewrite was cut off at the model's output limit. Raise Content Length under Settings → General or shorten the post, then try again. Nothing was changed."
+msgstr ""
+
+#: includes/ajax-handlers.php:244
+msgid "The model returned no usable content. Try again."
+msgstr ""
+
+#: includes/ajax-handlers.php:254
+msgid "Rewrite returned to the editor. Nothing is saved until the post is updated."
+msgstr ""
+
+#: includes/ajax-handlers.php:285
+msgid "The rewrite failed unexpectedly. Nothing was changed."
+msgstr ""
+
+#: includes/ajax-handlers.php:301
+#: includes/ajax-handlers.php:450
+msgid "Unauthorized"
+msgstr ""
+
+#: includes/ajax-handlers.php:310
+msgid "Unknown provider."
+msgstr ""
+
+#: includes/ajax-handlers.php:324
+msgid "Enter an API key first."
+msgstr ""
+
+#: includes/ajax-handlers.php:352
+#: includes/providers.php:1261
+msgid "Verified just now"
+msgstr ""
+
+#: includes/ajax-handlers.php:379
+msgid "Empty keyword."
+msgstr ""
+
+#: includes/ajax-handlers.php:414
+msgid "Success"
+msgstr ""
+
+#: includes/ajax-handlers.php:507
+msgid "Generation parameters not found for this post."
+msgstr ""
+
+#: includes/ajax-handlers.php:513
+msgid "Invalid generation parameters."
+msgstr ""
+
+#: includes/ajax-handlers.php:544
+msgid "Your new draft is in the queue."
+msgstr ""
+
+#: includes/ajax-handlers.php:581
+#: includes/content-generation.php:628
+msgid "The image provider did not return an image. Check the provider key and image settings."
+msgstr ""
+
+#: includes/ajax-handlers.php:591
+#: includes/content-generation.php:618
+msgid "The image was generated but could not be attached to the post."
+msgstr ""
+
+#: includes/ajax-handlers.php:598
+msgid "Featured image generated."
+msgstr ""
+
+#: includes/ajax-handlers.php:600
+msgid "Image generation failed. Check the debug log for details."
+msgstr ""
+
+#: includes/ajax-handlers.php:622
+#: includes/ajax-handlers.php:629
+msgid "Generation job not found."
+msgstr ""
+
+#: includes/ajax-handlers.php:685
+msgid "No setting key provided."
+msgstr ""
+
+#: includes/ajax-handlers.php:692
+msgid "Unknown setting key."
+msgstr ""
+
+#: includes/ajax-handlers.php:702
+#: includes/ajax-handlers.php:708
+msgid "This setting cannot be auto-saved."
+msgstr ""
+
+#: includes/ajax-handlers.php:765
+#: includes/providers.php:1209
+msgid "Validated automatically"
+msgstr ""
+
+#: includes/ajax-handlers.php:935
+#: includes/ajax-handlers.php:958
+#: includes/topics.php:252
+#: includes/topics.php:470
+msgid "Topic not found."
+msgstr ""
+
+#: includes/ajax-handlers.php:965
+msgid "Could not change the topic status."
+msgstr ""
+
+#: includes/ajax-handlers.php:1044
+msgid "Could not estimate the cost."
+msgstr ""
+
+#. translators: %s: language name
+#. translators: %s: language name, e.g. "Brazilian Portuguese"
+#: includes/audio.php:48
+#: includes/audio.php:81
+#: includes/content-generation.php:1963
+msgid "Write the entire response in %s."
+msgstr ""
+
+#: includes/audio.php:111
+msgid "The selected provider does not support audio transcription. Use OpenAI for audio."
+msgstr ""
+
+#: includes/audio.php:119
+msgid "No OpenAI API key configured for transcription."
+msgstr ""
+
+#: includes/audio.php:133
+msgid "Transcription returned no text."
+msgstr ""
+
+#: includes/audio.php:168
+msgid "No API key configured for the selected content model. Add one under Connections."
+msgstr ""
+
+#: includes/audio.php:213
+msgid "Transcript"
+msgstr ""
+
+#: includes/audio.php:222
+msgid "Untitled audio post"
+msgstr ""
+
+#: includes/audio.php:310
+msgid "Audio transcription is turned off under Media → Audio."
+msgstr ""
+
+#: includes/audio.php:315
+msgid "That file is not an audio attachment."
+msgstr ""
+
+#: includes/audio.php:320
+msgid "Could not locate the audio file."
+msgstr ""
+
+#. translators: %s: file extension
+#: includes/audio.php:330
+msgid "Unsupported file format: %s"
+msgstr ""
+
+#: includes/audio.php:426
+msgid "AI Transcription:"
+msgstr ""
+
+#: includes/audio.php:430
+msgid "Transcript + AI intro"
+msgstr ""
+
+#: includes/audio.php:434
+msgid "Full rewrite"
+msgstr ""
+
+#: includes/audio.php:439
+msgid "Create Post from Audio"
+msgstr ""
+
+#: includes/audio.php:442
+msgid "Transcribe Only"
+msgstr ""
+
+#: includes/audio.php:447
+msgid "Transcript:"
+msgstr ""
+
+#: includes/audio.php:451
+msgid "Create Post from Transcript"
+msgstr ""
+
+#: includes/audio.php:470
+#: includes/audio.php:544
+#: includes/audio.php:557
+#: includes/infographic.php:104
+msgid "Permission denied"
+msgstr ""
+
+#: includes/audio.php:479
+msgid "Invalid attachment ID"
+msgstr ""
+
+#: includes/audio.php:494
+msgid "An OpenAI API key is required for audio transcription. Please add one in Advanced Settings."
+msgstr ""
+
+#: includes/audio.php:501
+#: includes/audio.php:593
+msgid "File too large. Maximum size is 25MB."
+msgstr ""
+
+#: includes/audio.php:513
+msgid "Post created successfully from audio transcription!"
+msgstr ""
+
+#: includes/audio.php:523
+msgid "Audio transcribed successfully!"
+msgstr ""
+
+#: includes/audio.php:552
+msgid "Missing required data"
+msgstr ""
+
+#: includes/audio.php:566
+msgid "Post created successfully from transcript!"
+msgstr ""
+
+#: includes/audio.php:604
+msgid "Could not read audio file."
+msgstr ""
+
+#: includes/audio.php:609
+msgid "No transcription model is available. Update WP-AutoInsight."
+msgstr ""
+
+#. translators: %1$d: HTTP status code, %2$s: Error message
+#: includes/audio.php:654
+msgid "Transcription failed. Status code: %1$d. Error: %2$s"
+msgstr ""
+
+#: includes/audio.php:666
+msgid "Transcription failed: the provider returned no text."
+msgstr ""
+
+#: includes/audio.php:737
+msgid "Transcribing audio…"
+msgstr ""
+
+#: includes/audio.php:738
+msgid "Creating post…"
+msgstr ""
+
+#: includes/audio.php:740
+msgid "No transcript available"
+msgstr ""
+
+#: includes/audio.php:741
+msgid "Request timed out. Try with a smaller file."
+msgstr ""
+
+#: includes/audio.php:742
+msgid "Edit Post"
+msgstr ""
+
+#: includes/audio.php:743
+msgid "Transcribing and generating… this can take a minute."
+msgstr ""
+
+#. translators: %s: formatted file size
+#: includes/audio.php:747
+msgid "File size: %s"
+msgstr ""
+
+#: includes/audio.php:748
+msgid "(Too large - max 25MB)"
+msgstr ""
+
+#: includes/audio.php:749
+msgid "Bytes,KB,MB,GB"
+msgstr ""
+
+#: includes/audio.php:750
+msgid "0 Bytes"
+msgstr ""
+
+#: includes/audio.php:777
+msgid "Invalid audio attachment."
+msgstr ""
+
+#: includes/audio.php:803
+msgid "Post created from audio."
+msgstr ""
+
+#: includes/bulk-seo.php:83
+msgid "Regenerate SEO (WP-AutoInsight)"
+msgstr ""
+
+#. translators: 1: queued count, 2: failed count
+#: includes/bulk-seo.php:151
+msgid "Queued SEO regeneration for %1$d post (%2$d failed). They process in the background — see the job log."
+msgid_plural "Queued SEO regeneration for %1$d posts (%2$d failed). They process in the background — see the job log."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-abcc-job.php:24
+msgid "Generation Jobs"
+msgstr ""
+
+#. translators: %s: generation source.
+#: includes/class-abcc-job.php:49
+#: includes/class-abcc-job.php:134
+msgid "Generation Job: %s"
+msgstr ""
+
+#: includes/class-abcc-job.php:98
+msgid "Background scheduling failed; ran immediately instead."
+msgstr ""
+
+#: includes/class-abcc-job.php:198
+msgid "The operation failed."
+msgstr ""
+
+#: includes/class-abcc-job.php:325
+msgid "This job was queued but never started. The background runner may be disabled or WP-Cron may not be firing."
+msgstr ""
+
+#: includes/class-abcc-job.php:339
+msgid "Generation did not complete. The background process likely crashed or timed out."
+msgstr ""
+
+#: includes/class-abcc-job.php:387
+msgid "Invalid generation payload."
+msgstr ""
+
+#: includes/class-abcc-job.php:408
+msgid "AI features are turned off for this site."
+msgstr ""
+
+#: includes/class-abcc-job.php:439
+msgid "No API key is set for the selected model. Add one under Connections > API Keys."
+msgstr ""
+
+#: includes/class-abcc-job.php:617
+msgid "Scheduled Post Generation Failed"
+msgstr ""
+
+#. translators: %s: topic name
+#: includes/class-abcc-job.php:622
+msgid "Topic post generation failed: %s"
+msgstr ""
+
+#. translators: %s: Error message
+#: includes/class-abcc-job.php:632
+msgid "The scheduled post generation failed with error: %s"
+msgstr ""
+
+#: includes/class-abcc-job.php:651
+msgid "Manual"
+msgstr ""
+
+#: includes/class-abcc-job.php:652
+msgid "Scheduled"
+msgstr ""
+
+#: includes/class-abcc-job.php:653
+msgid "Bulk"
+msgstr ""
+
+#: includes/class-abcc-job.php:654
+#: includes/class-abcc-job.php:859
+#: includes/class-abcc-job.php:965
+msgid "Regenerate"
+msgstr ""
+
+#: includes/class-abcc-job.php:655
+#: includes/class-abcc-job.php:940
+msgid "Legacy"
+msgstr ""
+
+#: includes/class-abcc-job.php:656
+msgid "SEO Regen"
+msgstr ""
+
+#: includes/class-abcc-job.php:657
+#: includes/class-abcc-topics-list-table.php:44
+msgid "Topic"
+msgstr ""
+
+#: includes/class-abcc-job.php:658
+msgid "Rewrite"
+msgstr ""
+
+#: includes/class-abcc-job.php:659
+#: includes/meta-boxes.php:118
+msgid "Infographic"
+msgstr ""
+
+#: includes/class-abcc-job.php:701
+msgid "Topic prompt"
+msgstr ""
+
+#. translators: %s: topic name
+#: includes/class-abcc-job.php:706
+msgid "Topic: %s"
+msgstr ""
+
+#: includes/class-abcc-job.php:720
+msgid "Waiting to start…"
+msgstr ""
+
+#: includes/class-abcc-job.php:724
+msgid "Working on it… this can take a minute or two."
+msgstr ""
+
+#: includes/class-abcc-job.php:797
+#: includes/class-abcc-job.php:924
+msgid "No generation jobs found."
+msgstr ""
+
+#. translators: %s: runtime in seconds.
+#: includes/class-abcc-job.php:831
+msgid "%ss"
+msgstr ""
+
+#: includes/class-abcc-job.php:854
+#: includes/class-abcc-job.php:960
+#: includes/class-abcc-plugin.php:238
+msgid "View"
+msgstr ""
+
+#: includes/class-abcc-job.php:870
+msgid "Copy error"
+msgstr ""
+
+#: includes/class-abcc-job.php:875
+msgid "Report on the support forum"
+msgstr ""
+
+#: includes/class-abcc-plugin.php:61
+#: includes/hooks.php:191
+msgid "Settings"
+msgstr ""
+
+#. translators: %s: PHP version
+#: includes/class-abcc-plugin.php:151
+msgid "WP-AutoInsight requires PHP version 7.4 or higher. Your current PHP version is %s. Please upgrade your PHP version or contact your host for assistance."
+msgstr ""
+
+#. translators: %s: WordPress version
+#: includes/class-abcc-plugin.php:164
+msgid "WP-AutoInsight requires WordPress version 7.0 or higher. Your current WordPress version is %s. Please upgrade WordPress to activate this plugin."
+msgstr ""
+
+#. translators: confirmation dialog when rewriting a post with AI
+#: includes/class-abcc-plugin.php:217
+msgid "Rewrite this post with AI? The new text replaces what is in the editor. To go back, use Undo in the block editor, or reload without saving in the classic editor."
+msgstr ""
+
+#. translators: confirmation dialog when regenerating a post as a new draft
+#: includes/class-abcc-plugin.php:219
+msgid "Regenerate this post? A new draft will be created with the same parameters."
+msgstr ""
+
+#. translators: confirmation dialog when creating an infographic
+#: includes/class-abcc-plugin.php:221
+msgid "Create an infographic for this post?"
+msgstr ""
+
+#. translators: button label while AI rewrite is in progress
+#: includes/class-abcc-plugin.php:223
+msgid "Rewriting…"
+msgstr ""
+
+#: includes/class-abcc-plugin.php:224
+msgid "Rewriting your post…"
+msgstr ""
+
+#: includes/class-abcc-plugin.php:225
+msgid "Rewritten. Review the result before saving."
+msgstr ""
+
+#: includes/class-abcc-plugin.php:226
+msgid "Could not find the editor to apply the rewrite. Reload the page and try again."
+msgstr ""
+
+#: includes/class-abcc-plugin.php:227
+#: includes/meta-boxes.php:63
+msgid "Rewrite with AI"
+msgstr ""
+
+#: includes/class-abcc-plugin.php:230
+msgid "Generating new draft…"
+msgstr ""
+
+#: includes/class-abcc-plugin.php:231
+msgid "Done! Opening new draft…"
+msgstr ""
+
+#: includes/class-abcc-plugin.php:232
+#: includes/meta-boxes.php:100
+msgid "Regenerate as New Draft"
+msgstr ""
+
+#. translators: button label while infographic is being created
+#: includes/class-abcc-plugin.php:234
+msgid "Creating…"
+msgstr ""
+
+#: includes/class-abcc-plugin.php:235
+msgid "Creating your infographic… this can take a minute."
+msgstr ""
+
+#: includes/class-abcc-plugin.php:236
+msgid "Infographic saved to the Media Library (not inserted into the post)."
+msgstr ""
+
+#: includes/class-abcc-plugin.php:237
+#: includes/meta-boxes.php:125
+msgid "Create Infographic"
+msgstr ""
+
+#: includes/class-abcc-plugin.php:241
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: includes/class-abcc-plugin.php:275
+msgid "Edit Topic"
+msgstr ""
+
+#: includes/class-abcc-plugin.php:277
+msgid "Queuing…"
+msgstr ""
+
+#: includes/class-abcc-plugin.php:278
+msgid "Queued!"
+msgstr ""
+
+#: includes/class-abcc-plugin.php:279
+msgid "Something went wrong."
+msgstr ""
+
+#: includes/class-abcc-plugin.php:281
+msgid "Delete this topic? Posts it already generated are kept."
+msgstr ""
+
+#: includes/class-abcc-plugin.php:316
+msgid "AI features are currently disabled at the WordPress level. WP-AutoInsight will not generate content until a site administrator enables AI support in WordPress Settings."
+msgstr ""
+
+#: includes/class-abcc-topics-list-table.php:48
+msgid "Next Run"
+msgstr ""
+
+#: includes/class-abcc-topics-list-table.php:49
+msgid "Last Run"
+msgstr ""
+
+#: includes/class-abcc-topics-list-table.php:69
+msgid "No topics yet. Add your first topic above — it becomes a recurring source of generated posts."
+msgstr ""
+
+#: includes/class-abcc-topics-list-table.php:88
+msgid "Pause"
+msgstr ""
+
+#: includes/class-abcc-topics-list-table.php:88
+msgid "Resume"
+msgstr ""
+
+#: includes/class-abcc-topics-list-table.php:93
+msgid "Run Now"
+msgstr ""
+
+#: includes/class-abcc-topics-list-table.php:98
+msgid "Delete"
+msgstr ""
+
+#: includes/class-abcc-topics-list-table.php:157
+msgid "Active"
+msgstr ""
+
+#: includes/class-abcc-topics-list-table.php:161
+msgid "Paused (failures)"
+msgstr ""
+
+#: includes/class-abcc-topics-list-table.php:162
+msgid "Paused"
+msgstr ""
+
+#: includes/content-generation.php:187
+msgid "Add a keyword group or a Topic before generating."
+msgstr ""
+
+#. translators: %s: post title
+#: includes/content-generation.php:433
+msgid "Title chosen: “%s”"
+msgstr ""
+
+#: includes/content-generation.php:438
+msgid "SEO metadata written"
+msgstr ""
+
+#: includes/content-generation.php:500
+msgid "Completed with repair — the original response hit the token limit."
+msgstr ""
+
+#: includes/content-generation.php:501
+msgid "Trimmed at the token limit — could not generate a closing section."
+msgstr ""
+
+#. translators: 1: word count, 2: model name
+#: includes/content-generation.php:514
+msgid "Body drafted: %1$s words with %2$s"
+msgstr ""
+
+#: includes/content-generation.php:621
+msgid "Featured image generated and attached"
+msgstr ""
+
+#. translators: %d: approximate word count.
+#: includes/content-generation.php:1300
+msgid "This post is about %d words, more than Rewrite handles in one pass (3,000). Rewrite it in sections, or shorten it first. Nothing was changed."
+msgstr ""
+
+#: includes/content-generation.php:2085
+msgid "Sources"
+msgstr ""
+
+#. translators: %s: language name resolved from the site locale
+#: includes/content-language.php:176
+msgid "Follow site language (%s)"
+msgstr ""
+
+#: includes/custom-endpoint.php:191
+#: includes/custom-endpoint.php:380
+msgid "Enter the full base URL of the endpoint, starting with https://."
+msgstr ""
+
+#: includes/custom-endpoint.php:196
+msgid "The endpoint must start with https:// (or http:// for a local endpoint)."
+msgstr ""
+
+#: includes/custom-endpoint.php:200
+msgid "Remove the user name and password from the URL. Put the key in the API key field instead."
+msgstr ""
+
+#: includes/custom-endpoint.php:204
+msgid "Enter the base URL only, without \"?\" or \"#\" parts."
+msgstr ""
+
+#: includes/custom-endpoint.php:210
+msgid "Enter a canonical IP address or a valid hostname for the endpoint."
+msgstr ""
+
+#: includes/custom-endpoint.php:213
+msgid "The local hostname must resolve only to valid private IP addresses. Check DNS and try again."
+msgstr ""
+
+#: includes/custom-endpoint.php:219
+msgid "That address is on the server's own machine or private network. Turn on \"Local endpoint\" to allow it."
+msgstr ""
+
+#: includes/custom-endpoint.php:223
+msgid "A public endpoint must use https://, or your key and prompts would travel unencrypted."
+msgstr ""
+
+#: includes/custom-endpoint.php:384
+msgid "Enter the model ID the endpoint serves, exactly as it names it."
+msgstr ""
+
+#: includes/custom-endpoint.php:393
+msgid "Remove CUSTOM_API from wp-config before changing the custom endpoint origin. You can then configure the new origin and its key."
+msgstr ""
+
+#: includes/custom-models.php:138
+msgid "That provider does not generate text."
+msgstr ""
+
+#: includes/custom-models.php:142
+msgid "That model ID is not valid. Copy it exactly as the provider lists it."
+msgstr ""
+
+#: includes/custom-models.php:148
+msgid "Set this provider's model on its own card."
+msgstr ""
+
+#: includes/custom-models.php:154
+msgid "That model is already in the list."
+msgstr ""
+
+#: includes/custom-models.php:158
+msgid "Remove a model before adding another: the limit is 30 per provider."
+msgstr ""
+
+#: includes/custom-models.php:247
+msgid "That model is not in the OpenRouter catalog. Search again and pick it from the results."
+msgstr ""
+
+#: includes/custom-models.php:262
+msgid "Could not add the model."
+msgstr ""
+
+#: includes/custom-models.php:293
+msgid "That model was not in your list."
+msgstr ""
+
+#: includes/fallback.php:187
+msgid "rate limit"
+msgstr ""
+
+#: includes/fallback.php:189
+msgid "server error"
+msgstr ""
+
+#: includes/fallback.php:191
+msgid "network error"
+msgstr ""
+
+#: includes/fallback.php:193
+msgid "no key"
+msgstr ""
+
+#: includes/fallback.php:195
+msgid "prompt too long"
+msgstr ""
+
+#: includes/fallback.php:197
+msgid "key rejected"
+msgstr ""
+
+#: includes/fallback.php:199
+msgid "out of credits"
+msgstr ""
+
+#: includes/fallback.php:202
+msgid "cannot return the required format"
+msgstr ""
+
+#: includes/fallback.php:204
+msgid "reasoning used the whole budget"
+msgstr ""
+
+#: includes/fallback.php:206
+msgid "connector not approved"
+msgstr ""
+
+#: includes/fallback.php:209
+msgid "error"
+msgstr ""
+
+#. translators: 1: provider name, 2: short reason
+#: includes/fallback.php:295
+#: includes/fallback.php:309
+#: includes/fallback.php:324
+msgid "%1$s skipped (%2$s)"
+msgstr ""
+
+#. translators: 1: primary provider name, 2: short reason, 3: fallback provider name
+#: includes/fallback.php:348
+msgid "%1$s failed (%2$s) → completed via %3$s"
+msgstr ""
+
+#. translators: 1: fallback provider name, 2: short reason
+#: includes/fallback.php:370
+msgid "%1$s also failed (%2$s)"
+msgstr ""
+
+#: includes/generation-errors.php:37
+msgid "The AI provider"
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/generation-errors.php:46
+msgid "No API key configured for %s. Add one in Connections > API Keys."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/generation-errors.php:53
+msgid "%s rejected the API key. Check it under Connections > API Keys."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/generation-errors.php:60
+msgid "%s is rate limiting requests. Wait a minute and try again, or switch to another provider."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/generation-errors.php:67
+msgid "%s is having server trouble. This is on their side. Try again shortly or use a different provider."
+msgstr ""
+
+#: includes/generation-errors.php:72
+msgid "The prompt is longer than this model can accept. Use fewer keywords, or lower Content Length under Settings > General."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/generation-errors.php:77
+msgid "%s does not generate text. Choose a different provider for this task."
+msgstr ""
+
+#: includes/generation-errors.php:82
+msgid "That provider is not available. Pick a model from Connections > API Keys."
+msgstr ""
+
+#: includes/generation-errors.php:85
+msgid "The saved model names a provider this site does not have. Pick a model from Connections > API Keys."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/generation-errors.php:90
+msgid "%s reports the key is out of credits or over its spending limit. Add credits or raise the limit, then try again."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/generation-errors.php:97
+msgid "%s spent the whole output budget thinking and returned no text. Raise Content Length under Settings > General, or pick a non-reasoning model."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/generation-errors.php:104
+msgid "The selected %s model cannot return the structured output this step needs. Pick another model under Connections > API Keys."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/generation-errors.php:111
+msgid "Could not reach %s. Check the connection from your server, or try a different provider."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/generation-errors.php:121
+msgid "%s blocked the prompt or refused to generate this content. Revise the topic or source facts and try again."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/generation-errors.php:128
+msgid "%s returned an empty response. Try again, or raise Content Length under Settings > General. Reasoning models can spend the whole budget before writing anything."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/generation-errors.php:135
+msgid "%s returned something unexpected. Try again, or switch providers if it keeps happening."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/generation-errors.php:142
+msgid "%s returned SEO data that could not be read. Try again or switch providers."
+msgstr ""
+
+#. translators: 1: provider name, 2: HTTP status code
+#: includes/generation-errors.php:158
+msgid "%1$s answered with a redirect (HTTP %2$d), and redirects are not followed. Enter the final address under Connections > API Keys."
+msgstr ""
+
+#. translators: 1: provider name, 2: HTTP status code
+#: includes/generation-errors.php:165
+msgid "%1$s rejected the request (HTTP %2$d). The selected model may no longer be available. Pick another under Connections > API Keys."
+msgstr ""
+
+#: includes/generation-errors.php:176
+msgid "Content generation failed. Check Content > Generation Log for details."
+msgstr ""
+
+#: includes/generation-errors.php:191
+msgid "WordPress is blocking WP-AutoInsight from using this AI connector. An administrator can approve it under Tools > Connector Approvals."
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/generation-errors.php:196
+msgid "WordPress is blocking WP-AutoInsight from using the %s connector. An administrator can approve it under Tools > Connector Approvals."
+msgstr ""
+
+#. translators: %s: error message
+#: includes/generation-errors.php:233
+msgid "Network error: %s"
+msgstr ""
+
+#: includes/generation-errors.php:280
+msgid "To keep posts coming when one provider fails, set a fallback provider under Connections > API Keys."
+msgstr ""
+
+#: includes/generation-errors.php:283
+msgid "On hosts that block loopback requests, trigger wp-cron.php from a server cron job."
+msgstr ""
+
+#: includes/generation-errors.php:286
+msgid "Turn AI back on in the WordPress settings to resume generation."
+msgstr ""
+
+#: includes/hooks.php:171
+msgid "Dashboard"
+msgstr ""
+
+#: includes/hooks.php:175
+#: includes/meta-boxes.php:57
+msgid "Content"
+msgstr ""
+
+#: includes/hooks.php:183
+msgid "Media"
+msgstr ""
+
+#: includes/hooks.php:187
+msgid "Connections"
+msgstr ""
+
+#: includes/images.php:22
+msgid "GPT Image 2.5 Flare (fast, default)"
+msgstr ""
+
+#: includes/images.php:23
+msgid "GPT Image 2.5 Sunburst (higher quality)"
+msgstr ""
+
+#: includes/images.php:26
+msgid "Flash (faster)"
+msgstr ""
+
+#: includes/images.php:27
+msgid "Flash-Lite 3.1 (cheapest, 1K only)"
+msgstr ""
+
+#: includes/images.php:28
+msgid "Pro (higher quality)"
+msgstr ""
+
+#. translators: %s: model ID
+#: includes/images.php:68
+msgid "%s (retiring soon)"
+msgstr ""
+
+#: includes/images.php:199
+msgid "No image provider is set up. Featured images need an OpenAI, Gemini or Stability AI key under Connections > API Keys. To stop trying, turn featured images off under Media."
+msgstr ""
+
+#: includes/images.php:264
+msgid "Unknown error"
+msgstr ""
+
+#. translators: %s: failure reason from the image provider
+#: includes/images.php:329
+msgid "Could not generate a featured image — %s"
+msgstr ""
+
+#: includes/images.php:334
+msgid "Retry"
+msgstr ""
+
+#: includes/images.php:496
+msgid "Editorial photography"
+msgstr ""
+
+#: includes/images.php:497
+msgid "Flat illustration"
+msgstr ""
+
+#: includes/images.php:498
+msgid "3D render"
+msgstr ""
+
+#: includes/images.php:499
+msgid "Minimalist line art"
+msgstr ""
+
+#: includes/images.php:500
+msgid "Watercolor"
+msgstr ""
+
+#: includes/images.php:501
+msgid "Cinematic"
+msgstr ""
+
+#: includes/infographic.php:60
+msgid "The infographic was generated but its file could not be found."
+msgstr ""
+
+#: includes/infographic.php:84
+msgid "The infographic could not be added to the Media Library."
+msgstr ""
+
+#: includes/infographic.php:111
+msgid "Invalid post or permission denied"
+msgstr ""
+
+#: includes/infographic.php:183
+msgid "No image generation service available"
+msgstr ""
+
+#: includes/infographic.php:237
+msgid "Failed to generate infographic image"
+msgstr ""
+
+#. translators: %s: post title
+#: includes/infographic.php:246
+msgid "Infographic for: %s"
+msgstr ""
+
+#: includes/infographic.php:263
+msgid "Infographic saved to the Media Library and attached to the post."
+msgstr ""
+
+#: includes/infographic.php:270
+msgid "Infographic saved to the Media Library. It is attached to this post but not inserted into it."
+msgstr ""
+
+#: includes/infographic.php:291
+msgid "The infographic failed unexpectedly."
+msgstr ""
+
+#: includes/meta-boxes.php:31
+msgid "WP-AutoInsight Tools"
+msgstr ""
+
+#: includes/meta-boxes.php:75
+msgid "Last Generation"
+msgstr ""
+
+#: includes/meta-boxes.php:87
+msgid "Focus Keyword"
+msgstr ""
+
+#: includes/meta-boxes.php:92
+msgid "Keywords"
+msgstr ""
+
+#: includes/meta-boxes.php:108
+msgid "AI Social Excerpt"
+msgstr ""
+
+#: includes/meta-boxes.php:129
+msgid "Save the post with content first."
+msgstr ""
+
+#: includes/onboarding.php:27
+msgid "Connect a provider"
+msgstr ""
+
+#: includes/onboarding.php:33
+msgid "New post default"
+msgstr ""
+
+#: includes/onboarding.php:39
+msgid "Create a Topic"
+msgstr ""
+
+#: includes/onboarding.php:45
+msgid "Try audio"
+msgstr ""
+
+#: includes/onboarding.php:51
+msgid "All set"
+msgstr ""
+
+#: includes/onboarding.php:83
+msgid "Testing connection..."
+msgstr ""
+
+#: includes/onboarding.php:84
+#: includes/onboarding.php:287
+msgid "Connection successful!"
+msgstr ""
+
+#: includes/onboarding.php:85
+msgid "Connection failed. Please check your API key."
+msgstr ""
+
+#: includes/onboarding.php:86
+msgid "Key already saved"
+msgstr ""
+
+#: includes/onboarding.php:87
+msgid "Please enter an API key"
+msgstr ""
+
+#: includes/onboarding.php:90
+msgid "Finishing..."
+msgstr ""
+
+#: includes/onboarding.php:92
+#: includes/review-notice.php:157
+msgid "Could not save your choice. Please try again."
+msgstr ""
+
+#: includes/onboarding.php:93
+msgid "Could not create the topic. Please try again."
+msgstr ""
+
+#: includes/onboarding.php:94
+msgid "Network error. Please try again."
+msgstr ""
+
+#: includes/onboarding.php:95
+msgid "Are you sure you want to leave? Your onboarding progress will be lost."
+msgstr ""
+
+#. translators: %s: Comma-separated list of connected AI providers.
+#: includes/onboarding.php:97
+msgid "Connected via WordPress Connectors: %s"
+msgstr ""
+
+#: includes/onboarding.php:98
+msgid "Are you sure you want to skip the setup? You can always configure WP-AutoInsight later in the settings."
+msgstr ""
+
+#: includes/onboarding.php:99
+msgid "✓ Connectors Active"
+msgstr ""
+
+#: includes/onboarding.php:100
+msgid "Copy API key"
+msgstr ""
+
+#: includes/onboarding.php:112
+msgid "Welcome to WP-AutoInsight!"
+msgstr ""
+
+#: includes/onboarding.php:113
+msgid "Let's get you set up and creating content in just a few minutes."
+msgstr ""
+
+#: includes/onboarding.php:251
+msgid "API key is required"
+msgstr ""
+
+#: includes/onboarding.php:329
+msgid "A topic needs a name and a prompt."
+msgstr ""
+
+#: includes/onboarding.php:433
+msgid "Unexpected response format from OpenAI"
+msgstr ""
+
+#. translators: %s: Error message
+#: includes/onboarding.php:444
+msgid "OpenAI connection failed: %s"
+msgstr ""
+
+#. translators: 1: HTTP status code, 2: Error message
+#: includes/onboarding.php:504
+msgid "Claude API error (%1$d): %2$s"
+msgstr ""
+
+#: includes/onboarding.php:516
+msgid "Unexpected response format from Claude API"
+msgstr ""
+
+#. translators: %s: Error message
+#: includes/onboarding.php:527
+msgid "Claude connection failed: %s"
+msgstr ""
+
+#. translators: %d: HTTP status code
+#: includes/onboarding.php:593
+msgid "Gemini API returned HTTP %d"
+msgstr ""
+
+#: includes/onboarding.php:621
+msgid "Gemini API returned empty response"
+msgstr ""
+
+#: includes/onboarding.php:639
+msgid "🎉 Welcome to WP-AutoInsight! You're all set up and ready to start creating content."
+msgstr ""
+
+#. translators: 1: HTTP status code, 2: Error message
+#: includes/onboarding.php:697
+msgid "Perplexity API error (%1$d): %2$s"
+msgstr ""
+
+#: includes/onboarding.php:708
+msgid "Unexpected response format from Perplexity API"
+msgstr ""
+
+#. translators: %s: Error message
+#: includes/onboarding.php:719
+msgid "Perplexity connection failed: %s"
+msgstr ""
+
+#: includes/openrouter.php:545
+msgid "OpenRouter also charges a fee when you buy credits (5.5%, $0.80 minimum by card, as of 2026-10-01). It is not part of this estimate."
+msgstr ""
+
+#: includes/openrouter.php:555
+msgid "Free models are experimental: 50 requests a day shared across all free models (1,000 a day after buying $10 of credits), and one post uses 2 to 3 requests. They are never picked for you."
+msgstr ""
+
+#: includes/openrouter.php:633
+msgid "Could not search the catalog."
+msgstr ""
+
+#: includes/openrouter.php:645
+msgid "The OpenRouter catalog is not reachable right now. The shortlist above still works."
+msgstr ""
+
+#: includes/openrouter.php:664
+msgid "(price varies)"
+msgstr ""
+
+#. translators: 1: input price, 2: output price, both in US dollars per million tokens
+#: includes/openrouter.php:668
+msgid "($%1$s in / $%2$s out per 1M tokens)"
+msgstr ""
+
+#: includes/providers.php:1340
+msgid "The provider rejected the API key during generation."
+msgstr ""
+
+#: includes/providers.php:1353
+msgid "Verified by a successful generation"
+msgstr ""
+
+#: includes/providers.php:1445
+msgid "Invalid provider"
+msgstr ""
+
+#: includes/providers.php:1476
+msgid "The key is valid but has no credits: paid models will fail until you add some."
+msgstr ""
+
+#. translators: 1: provider name, 2: error detail
+#: includes/providers.php:1491
+msgid "Could not reach %1$s: %2$s"
+msgstr ""
+
+#. translators: %s: provider name
+#: includes/providers.php:1494
+msgid "%s rejected the key. Check that it was copied in full and is still active."
+msgstr ""
+
+#. translators: 1: provider name, 2: error detail
+#: includes/providers.php:1497
+msgid "%1$s accepted the key, but the test model did not answer: %2$s"
+msgstr ""
+
+#: includes/providers.php:1517
+msgid "API key is empty"
+msgstr ""
+
+#: includes/providers.php:1567
+msgid "(legacy)"
+msgstr ""
+
+#: includes/providers.php:1587
+msgid "(free, experimental)"
+msgstr ""
+
+#: includes/review-notice.php:125
+msgid "Unknown review notice action."
+msgstr ""
+
+#. translators: %d: number of posts generated successfully
+#: includes/review-notice.php:213
+msgid "You've generated %d posts with WP-AutoInsight. If it's saving you time, would you leave a review on WordPress.org? It helps other site owners find the plugin."
+msgstr ""
+
+#: includes/review-notice.php:220
+msgid "Leave a review"
+msgstr ""
+
+#: includes/review-notice.php:221
+msgid "Maybe later"
+msgstr ""
+
+#: includes/review-notice.php:222
+msgid "Don't ask again"
+msgstr ""
+
+#. translators: 1: opening link tag to the support forum, 2: closing link tag
+#: includes/review-notice.php:229
+msgid "Something not working? %1$sTell us on the support forum%2$s."
+msgstr ""
+
+#. translators: %1$s: Post title, %2$s: Edit post URL
+#: includes/scheduling.php:200
+msgid ""
+"A new post \"%1$s\" has been created automatically.\n"
+"\n"
+"You can edit it here: %2$s"
+msgstr ""
+
+#. translators: %s: Post title
+#: includes/scheduling.php:222
+msgid "New AI Generated Post: %s"
+msgstr ""
+
+#: includes/seo-regen.php:28
+msgid "Post not found for SEO regeneration."
+msgstr ""
+
+#: includes/seo-regen.php:35
+msgid "No supported SEO plugin (Yoast or Rank Math) is active."
+msgstr ""
+
+#: includes/seo-regen.php:44
+msgid "No API key configured for the selected model."
+msgstr ""
+
+#: includes/seo-regen.php:76
+msgid "SEO generation returned no usable data."
+msgstr ""
+
+#: includes/seo.php:213
+msgid "The model returned SEO data that could not be read. Try again or switch providers."
+msgstr ""
+
+#. translators: 1: previous version, 2: current version
+#: includes/settings.php:488
+msgid "Settings migrated from v%1$s to v%2$s. Your API keys and keyword groups are intact."
+msgstr ""
+
+#: includes/settings.php:549
+msgid "WP-AutoInsight 4.2:"
+msgstr ""
+
+#: includes/settings.php:550
+msgid "Generated posts are now saved as drafts by default so you can review them before they go live. Prefer immediate publishing? Change it in the settings."
+msgstr ""
+
+#: includes/settings.php:551
+msgid "Review setting"
+msgstr ""
+
+#: includes/settings.php:617
+msgid "WP-AutoInsight 4.6:"
+msgstr ""
+
+#: includes/settings.php:619
+msgid "Change post length"
+msgstr ""
+
+#. translators: 1: current word count, 2: word count of a full article
+#: includes/settings.php:672
+msgid "Your posts are still set to about %1$s words. You can now write full articles of about %2$s words. Longer posts cost more, and the price of your current model is unknown."
+msgstr ""
+
+#. translators: 1: current word count, 2: current cost, 3: word count of a full article, 4: its cost
+#: includes/settings.php:679
+msgid "Your posts are still set to about %1$s words (≈$%2$s each). You can now write full articles of about %3$s words for ≈$%4$s each with your current model."
+msgstr ""
+
+#: includes/topics.php:48
+msgid "Generation Topics"
+msgstr ""
+
+#: includes/topics.php:123
+msgid "Topic name is required."
+msgstr ""
+
+#: includes/topics.php:130
+msgid "Topic prompt is required."
+msgstr ""
+
+#: includes/topics.php:138
+msgid "Invalid topic frequency."
+msgstr ""
+
+#: includes/topics.php:146
+msgid "Invalid post status override."
+msgstr ""
+
+#: includes/topics.php:154
+msgid "That model is not available. Pick one from the list."
+msgstr ""
+
+#. translators: %s: name of the site's global model
+#: includes/topics.php:437
+msgid "%s (global)"
+msgstr ""
+
+#. translators: %s: comma-separated topic names.
+#: includes/topics.php:633
+msgid "WP-AutoInsight paused these topics after 5 consecutive failures: %s. Fix the underlying issue (API key, provider) and resume them from the Topics tab."
+msgstr ""
+
+#. translators: %s: estimated cost in US dollars
+#: includes/usage.php:228
+msgid "about $%s"
+msgstr ""
+
+#: includes/usage.php:230
+msgid "(some calls unpriced)"
+msgstr ""
+
+#. translators: 1: "N calls" phrase, 2: input tokens, 3: output tokens, 4: cost phrase
+#: includes/usage.php:236
+msgid "Usage: %1$s, %2$s tokens in, %3$s out, %4$s"
+msgstr ""
+
+#. translators: %d: number of provider calls
+#: includes/usage.php:239
+msgid "%d call"
+msgid_plural "%d calls"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: date the token prices were last checked
+#: includes/usage.php:249
+msgid "(prices checked %s)."
+msgstr ""
+
+#: includes/usage.php:256
+msgid "Text calls only; images and provider search fees are not included."
+msgstr ""
+
+#. translators: %s: model name
+#: includes/usage.php:388
+msgid "cost unknown with %s"
+msgstr ""
+
+#. translators: %s: model name
+#: includes/usage.php:392
+msgid "free with %s"
+msgstr ""
+
+#. translators: 1: cost in US dollars, 2: model name
+#: includes/usage.php:396
+msgid "≈$%1$s per post with %2$s"
+msgstr ""
+
+#. translators: 1: word count, 2: cost phrase, e.g. "≈$0.004 per post with GPT-5.4 mini"
+#: includes/usage.php:404
+msgid "About %1$s words · %2$s"
+msgstr ""
+
+#: includes/usage.php:410
+msgid "Estimate for the title, SEO fields and article text."
+msgstr ""
+
+#: includes/usage.php:411
+msgid "Estimate for the title and article text."
+msgstr ""
+
+#: includes/usage.php:413
+msgid "Images and retries cost extra."
+msgstr ""
+
+#: includes/usage.php:416
+msgid "No price is known for this model."
+msgstr ""
+
+#. translators: %s: date the token prices were last checked
+#: includes/usage.php:419
+msgid "Prices checked %s."
+msgstr ""

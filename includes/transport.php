@@ -806,11 +806,11 @@ function abcc_test_provider_generation( $provider, $api_key, $model = '' ) {
 
 	$code  = is_wp_error( $result['error'] ) ? (string) $result['error']->get_error_code() : '';
 	$probe = array(
-		'reachable'     => 'http_request_failed' !== $code,
-		'authenticated' => ! in_array( $code, array( 'http_request_failed', 'abcc_provider_auth_error', 'abcc_provider_payment_required' ), true ),
+		'reachable'     => ! in_array( $code, array( 'http_request_failed', 'wpai_connector_not_approved' ), true ),
+		'authenticated' => ! in_array( $code, array( 'http_request_failed', 'wpai_connector_not_approved', 'abcc_provider_auth_error', 'abcc_provider_payment_required' ), true ),
 		'generates'     => '' === $code,
 		'success'       => '' === $code,
-		'error'         => is_wp_error( $result['error'] ) ? $result['error']->get_error_message() : '',
+		'error'         => is_wp_error( $result['error'] ) ? abcc_get_transport_error_text( $result['error'] ) : '',
 		'code'          => $code,
 	);
 

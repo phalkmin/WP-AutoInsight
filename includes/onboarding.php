@@ -423,7 +423,7 @@ function abcc_test_openai_connection( $api_key ) {
 		if ( is_wp_error( $response ) ) {
 			return array(
 				'success' => false,
-				'error'   => $response->get_error_message(),
+				'error'   => abcc_get_transport_error_text( $response ),
 			);
 		}
 
@@ -486,11 +486,7 @@ function abcc_test_claude_connection( $api_key ) {
 		if ( is_wp_error( $response ) ) {
 			return array(
 				'success' => false,
-				'error'   => sprintf(
-					/* translators: %s: Error message */
-					__( 'Network error: %s', 'automated-blog-content-creator' ),
-					$response->get_error_message()
-				),
+				'error'   => abcc_get_network_error_message( $response ),
 			);
 		}
 
@@ -543,29 +539,49 @@ function abcc_test_claude_connection( $api_key ) {
  * @return mixed Whether the connection test succeeded.
  */
 function abcc_test_gemini_connection( $api_key ) {
-	$url      = 'https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode( abcc_get_provider_connection_test_model( 'gemini' ) ) . ':generateContent';
+	$model             = abcc_get_provider_connection_test_model( 'gemini' );
+	$flags             = function_exists( 'abcc_get_model_flags' ) ? abcc_get_model_flags( 'gemini', $model ) : array();
+	$min_output        = ! empty( $flags['min_output_tokens'] ) ? (int) $flags['min_output_tokens'] : 0;
+	$generation_config = array(
+		'maxOutputTokens' => max( 16, $min_output ),
+	);
+
+	if ( ! empty( $flags['thinking_level'] ) ) {
+		$generation_config['thinkingConfig'] = array(
+			'thinkingLevel' => strtoupper( (string) $flags['thinking_level'] ),
+		);
+	} elseif ( isset( $flags['thinking_budget'] ) && null !== $flags['thinking_budget'] ) {
+		$generation_config['thinkingConfig'] = array(
+			'thinkingBudget' => (int) $flags['thinking_budget'],
+		);
+	}
+
+	$url      = 'https://generativelanguage.googleapis.com/v1beta/models/' . rawurlencode( $model ) . ':generateContent';
 	$response = wp_remote_post(
 		$url,
 		array(
-			'headers' => array(
+			'headers'            => array(
 				'Content-Type'   => 'application/json',
 				'x-goog-api-key' => $api_key,
 			),
-			'body'    => wp_json_encode(
+			'body'               => wp_json_encode(
 				array(
-					'contents' => array(
+					'contents'         => array(
 						array( 'parts' => array( array( 'text' => 'Hello' ) ) ),
 					),
+					'generationConfig' => $generation_config,
 				)
 			),
-			'timeout' => 15,
+			'timeout'            => 15,
+			'redirection'        => 0,
+			'reject_unsafe_urls' => true,
 		)
 	);
 
 	if ( is_wp_error( $response ) ) {
 		return array(
 			'success' => false,
-			'error'   => $response->get_error_message(),
+			'error'   => abcc_get_transport_error_text( $response ),
 		);
 	}
 
@@ -583,8 +599,21 @@ function abcc_test_gemini_connection( $api_key ) {
 		);
 	}
 
-	$data = json_decode( wp_remote_retrieve_body( $response ), true );
-	$text = $data['candidates'][0]['content']['parts'][0]['text'] ?? null;
+	$data  = json_decode( wp_remote_retrieve_body( $response ), true );
+	$parts = isset( $data['candidates'][0]['content']['parts'] ) && is_array( $data['candidates'][0]['content']['parts'] )
+		? $data['candidates'][0]['content']['parts']
+		: array();
+	$text  = null;
+
+	foreach ( $parts as $part ) {
+		if ( ! is_array( $part ) || ! empty( $part['thought'] ) ) {
+			continue;
+		}
+		if ( isset( $part['text'] ) && is_string( $part['text'] ) ) {
+			$text = $part['text'];
+			break;
+		}
+	}
 
 	if ( null === $text ) {
 		return array(
@@ -650,11 +679,7 @@ function abcc_test_perplexity_connection( $api_key ) {
 		if ( is_wp_error( $response ) ) {
 			return array(
 				'success' => false,
-				'error'   => sprintf(
-					/* translators: %s: Error message */
-					__( 'Network error: %s', 'automated-blog-content-creator' ),
-					$response->get_error_message()
-				),
+				'error'   => abcc_get_network_error_message( $response ),
 			);
 		}
 

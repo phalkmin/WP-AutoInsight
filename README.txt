@@ -4,7 +4,7 @@ Tags: ai-content, ai-writer, scheduled-posts, openai, claude
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 4.6.0
+Stable tag: 4.6.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -297,10 +297,21 @@ This plugin sends data to the AI service you configure, and only when a post, im
 
 == Upgrade Notice ==
 
+= 4.6.1 =
+Keeps audio transcription working after OpenAI retires whisper-1 on February 26, 2027, and fixes the connection test for new Gemini keys.
+
 = 4.6.0 =
 Requires WordPress 7.0. Content Length is now a word target, so posts run longer and cost more at the same setting. Your saved length is kept, and a notice shows both costs.
 
 == Changelog ==
+
+= 4.6.1 =
+* Audio transcription uses OpenAI's current transcription model. OpenAI shuts `whisper-1` down on February 26, 2027; nothing changes in your settings.
+* New Gemini keys pass the connection test again: it now uses Gemini 3.5 Flash-Lite, because Google closed the 2.5 models to new projects. Gemini 2.5 Flash-Lite is labelled legacy.
+* Cost estimates follow announced price changes on their date (Gemini 3.8 Flash and 3.6 Flash double on January 1, 2027). Model data checked on November 23, 2026.
+* With the WordPress AI plugin's Connector Approval turned on, a blocked request tells you to approve WP-AutoInsight under Tools > Connector Approvals.
+* Gemini Flash-Lite 3.1 images are requested at 1K, the only size that model makes.
+* The draft-mode notice appears only on the plugin's screens and the Posts list.
 
 = 4.6.0 =
 * Requires WordPress 7.0 or newer. Sites on older WordPress versions stay on 4.5.3.
@@ -339,12 +350,6 @@ Requires WordPress 7.0. Content Length is now a word target, so posts run longer
 * Security: job status scoped to the creator; API keys redacted from debug logs.
 * Fixed: regressions found in the 2026-10-10 hunt, before the tag: bulk SEO jobs wrongly failed as stale, a false "WP-Cron has not fired" dashboard warning, three content-converter cases that lost text, health writes from typed keys, and a dozen smaller fixes.
 * Changed: Perplexity requests now identify the plugin to Perplexity with an integration header (community contribution).
-
-= 4.5.1 =
-* Fixed: turning AI off in WordPress (7.0+) now also stops scheduled topics and queued jobs; they resume when AI is back on.
-* Fixed: after an automatic update, scheduled posts no longer run with new defaults before an administrator visits the dashboard.
-* Fixed: on sites using a server cron job, each scheduled post now runs as its own background job.
-* Security: scheduled posts become drafts when their author can no longer publish; audio tools check that you can edit the selected file.
 
 For the full changelog of earlier versions, see CHANGELOG.txt.
 

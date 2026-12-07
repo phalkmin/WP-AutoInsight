@@ -1,5 +1,22 @@
 == Full Changelog ==
 
+= 4.6.1 =
+
+**Changed**
+* Audio transcription uses OpenAI's current transcription model, `gpt-transcribe`. OpenAI shuts `whisper-1` down on February 26, 2027. The transcription language setting works as before.
+* The Gemini connection test uses Gemini 3.5 Flash-Lite. Google no longer opens the Gemini 2.5 models to projects that never used them, so a new key could fail the test. Gemini 2.5 Flash-Lite stays available and is labelled legacy.
+* Cost estimates and usage costs follow an announced price change from its date: Gemini 3.8 Flash and 3.6 Flash double on January 1, 2027.
+* Model data checked on November 23, 2026: context windows, prices and retirement dates for OpenAI, Claude and Gemini. Perplexity prices could not be confirmed and keep their November 5 date.
+* The draft-mode notice from 4.2 appears only on the plugin's screens and the Posts list, no longer across the whole admin.
+
+**Fixed**
+* Sites that use the WordPress AI plugin's Connector Approval: when WordPress blocks a request, the error says to approve WP-AutoInsight under Tools > Connector Approvals. This covers posts, featured images and connection tests. A backup provider with its own key can still write the post, and the block does not count toward topic auto-pause.
+* Gemini Flash-Lite 3.1 images are requested at 1K, the only size that model makes. Saved Gemini 2.5 Flash Image selections move to Flash-Lite when Google retires that model on March 15, 2027, and are covered too.
+
+**For developers**
+* A provider in `abcc_provider_registry` can carry `transcription` (`model`, `language_field`), and a model can carry one dated `price_change` (`from`, `input`, `output`).
+* The translation template is current again and named `languages/automated-blog-content-creator.pot`. The unused `messages.*` files from 1.6 are removed.
+
 = 4.6.0 (Drive) =
 
 **Added**

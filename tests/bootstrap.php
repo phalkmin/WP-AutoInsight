@@ -871,7 +871,7 @@ function abcc_test_queue_http_response( $body ) {
 }
 
 /**
- * Return a fake Whisper transcription response body (raw text — response_format=text).
+ * Return a fake plain-text transcription response body.
  *
  * @param string $text The transcript text.
  * @return string

@@ -102,7 +102,7 @@ function abcc_audio_build_rewrite_prompt( $transcript, $options = array() ) {
  * @return int|WP_Error Post ID on success, WP_Error on failure.
  */
 function abcc_generate_post_from_audio( $audio_path, $mode, $options = array() ) {
-	// Transcription is OpenAI Whisper only for now.
+	// Transcription is OpenAI only for now.
 	$provider = 'openai';
 
 	if ( ! abcc_provider_supports_audio_transcription( $provider ) ) {
@@ -487,7 +487,7 @@ function abcc_handle_audio_transcription() {
 	}
 
 	try {
-		// Audio transcription always uses OpenAI Whisper — fetch the OpenAI key directly
+		// Audio transcription always uses OpenAI — fetch the OpenAI key directly
 		// regardless of which text generation provider the user has selected.
 		$api_key = abcc_get_provider_api_key( 'openai' );
 		if ( empty( $api_key ) ) {
@@ -576,7 +576,9 @@ function abcc_handle_create_post_from_transcript() {
 add_action( 'wp_ajax_abcc_create_post_from_transcript', 'abcc_handle_create_post_from_transcript' );
 
 /**
- * Transcribe audio using OpenAI Whisper API.
+ * Transcribe audio with OpenAI's transcription API.
+ *
+ * The model and its language field come from the provider registry.
  *
  * @since 2.1.0
  * @param string $api_key   The OpenAI API key.
@@ -585,7 +587,7 @@ add_action( 'wp_ajax_abcc_create_post_from_transcript', 'abcc_handle_create_post
  * @throws Exception If transcription fails.
  */
 function abcc_transcribe_audio( $api_key, $file_path ) {
-	// Check file size (Whisper has a 25MB limit).
+	// The transcription API accepts files up to 25 MB.
 	$file_size = filesize( $file_path );
 	if ( $file_size > 25 * 1024 * 1024 ) {
 		throw new Exception( esc_html__( 'File too large. Maximum size is 25MB.', 'automated-blog-content-creator' ) );
@@ -602,16 +604,19 @@ function abcc_transcribe_audio( $api_key, $file_path ) {
 		throw new Exception( esc_html__( 'Could not read audio file.', 'automated-blog-content-creator' ) );
 	}
 
+	$transcription = abcc_get_transcription_config( 'openai' );
+	if ( '' === $transcription['model'] ) {
+		throw new Exception( esc_html__( 'No transcription model is available. Update WP-AutoInsight.', 'automated-blog-content-creator' ) );
+	}
+
+	// No response_format: the reply is JSON with the transcript in "text".
 	$body  = '--' . $boundary . "\r\n";
 	$body .= 'Content-Disposition: form-data; name="model"' . "\r\n\r\n";
-	$body .= 'whisper-1' . "\r\n";
-	$body .= '--' . $boundary . "\r\n";
-	$body .= 'Content-Disposition: form-data; name="response_format"' . "\r\n\r\n";
-	$body .= 'text' . "\r\n";
-	// Whisper rejects "auto" as an ISO code; omitting the field lets it detect.
-	if ( '' !== $language && 'auto' !== $language ) {
+	$body .= $transcription['model'] . "\r\n";
+	// "auto" is not a language code; omitting the field lets the model detect.
+	if ( '' !== $language && 'auto' !== $language && '' !== $transcription['language_field'] ) {
 		$body .= '--' . $boundary . "\r\n";
-		$body .= 'Content-Disposition: form-data; name="language"' . "\r\n\r\n";
+		$body .= 'Content-Disposition: form-data; name="' . $transcription['language_field'] . '"' . "\r\n\r\n";
 		$body .= $language . "\r\n";
 	}
 	$body .= '--' . $boundary . "\r\n";
@@ -633,13 +638,8 @@ function abcc_transcribe_audio( $api_key, $file_path ) {
 	);
 
 	if ( is_wp_error( $wp_response ) ) {
-		throw new Exception(
-			sprintf(
-				/* translators: %s: error message */
-				esc_html__( 'Network error: %s', 'automated-blog-content-creator' ),
-				esc_html( $wp_response->get_error_message() )
-			)
-		);
+		// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- plain-text message; escaped on output.
+		throw new Exception( abcc_get_network_error_message( $wp_response ) );
 	}
 
 	$http_code = wp_remote_retrieve_response_code( $wp_response );
@@ -657,6 +657,17 @@ function abcc_transcribe_audio( $api_key, $file_path ) {
 				esc_html( $error_msg )
 			)
 		);
+	}
+
+	// A JSON reply carries the transcript in "text"; anything else is the transcript itself.
+	$decoded = json_decode( $response, true );
+	if ( is_array( $decoded ) ) {
+		$text = isset( $decoded['text'] ) && is_string( $decoded['text'] ) ? trim( $decoded['text'] ) : '';
+		if ( '' === $text ) {
+			throw new Exception( esc_html__( 'Transcription failed: the provider returned no text.', 'automated-blog-content-creator' ) );
+		}
+
+		return $text;
 	}
 
 	return trim( $response );
